@@ -116,40 +116,35 @@ async function renderResults(games) {
       <div class="game-title">
         ${game.haysa_team}
       </div>
-
+    
+      <div class="game-matchup">
+        vs ${game.opponent_town}
+      </div>
+    
       <div class="game-details">
-
-        <strong>Opponent:</strong>
-        ${game.opponent_town}
-        <br>
-
-        <strong>Date:</strong>
+    
         ${formatDate(game.date)}
-        <br>
-
-        <strong>Time:</strong>
+        •
         ${formatTime(game.start_time)}
+    
         <br>
-
-        <strong>Division:</strong>
-        ${game.division}
-        <br>
-
-        <strong>Field:</strong>
+    
         ${game.friendly_field_name}
+    
         <br>
-
-        <strong>Game ID:</strong>
-        ${game.event_id}
-
+    
+        ${game.division}
+    
       </div>
-
+    
       <div class="request-status">
-        ${statusText}
+        ${
+          game.request_exists
+          ? `✅ Request Exists (${game.request_id})`
+          : "➕ No Request Exists"
+        }
       </div>
-
-      <br>
-
+    
       <button class="btn ${buttonClass}">
         ${buttonText}
       </button>
