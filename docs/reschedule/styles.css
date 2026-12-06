@@ -102,3 +102,30 @@ h1 {
   color: red;
   font-weight: bold;
 }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.filter-chip {
+  border: 1px solid #cfd8dc;
+  border-radius: 16px;
+  padding: 4px 10px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+
+.filter-chip:hover {
+  background: #f5f7f9;
+}
+
+.filter-chip.active {
+  background: #1f4e79;
+  border-color: #1f4e79;
+  color: white;
+}
