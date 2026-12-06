@@ -1,12 +1,12 @@
 {
-  "lastSync": "Dec 06, 2026 11:14 AM",
-  "status": "Attention Required",
+  "lastSync": "Dec 06, 2026 11:44 AM",
+  "status": "Healthy",
   "ssslGames": 88,
   "tsGames": 86,
-  "coverage": 0.0,
+  "coverage": 100.0,
   "create": 0,
   "update": 0,
-  "review": 1,
+  "review": 0,
   "teams": [
     {
       "name": "3/4 Boys Travel (Ball)",
@@ -53,23 +53,5 @@
       "status": "good"
     }
   ],
-  "issues": [
-    {
-      "status": "REVIEW",
-      "team": "",
-      "opponent": "",
-      "sssl_date": "",
-      "sssl_time": "",
-      "sssl_field": "",
-      "raw_matchup": "Stoughton vs. 3/4 Girls Travel (Casavant)",
-      "ts_team": "3/4 Girls Travel (Casavant)",
-      "ts_opponent": "Stoughton",
-      "ts_date": "2026-11-07",
-      "ts_time": "14:00",
-      "ts_field": "",
-      "ts_field_display": "STO-K3, Stoughton Kolz Field",
-      "action_required": "Exists in TeamSideline but not in SSSL",
-      "event_id": ""
-    }
-  ]
+  "issues": []
 }
