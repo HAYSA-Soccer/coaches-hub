@@ -124,10 +124,22 @@ async function renderResults(games) {
       game.request_exists
         ? `✅ Draft Request (${game.request_id})`
         : "Ready To Start";
-
+    const homeAwayBadge =
+      game.hola_is_home
+        ? `<span class="home-badge">🏠 HOME</span>`
+        : `<span class="away-badge">🚌 AWAY</span>`;
+    
+    
+        
     card.innerHTML = `
-      <div class="game-title">
-        ${game.haysa_team}
+      <div class="game-header">
+
+        ${homeAwayBadge}
+      
+        <div class="game-title">
+          ${game.haysa_team}
+        </div>
+      
       </div>
     
       <div class="game-matchup">
@@ -135,26 +147,28 @@ async function renderResults(games) {
       </div>
     
       <div class="game-details">
-    
-        ${formatDate(game.date)}
-        •
-        ${formatTime(game.start_time)}
-    
+
+        📅 ${formatDate(game.date)}
+      
         <br>
-    
-        ${game.friendly_field_name}
-    
+      
+        🕒 ${formatTime(game.start_time)}
+      
         <br>
-    
-        ${game.division}
-    
+      
+        📍 ${game.friendly_field_name}
+      
+        <br>
+      
+        ⚽ ${game.division}
+      
       </div>
     
       <div class="request-status">
         ${
           game.request_exists
-          ? `✅ Request Exists (${game.request_id})`
-          : "➕ No Request Exists"
+            ? "🟡 Draft In Progress"
+            : "🟢 Ready To Start"
         }
       </div>
     
