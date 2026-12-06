@@ -18,7 +18,7 @@ async function searchGames() {
   const query = searchInput.value.trim();
 
   if (!query) {
-    alert("Enter a search value.");
+    alert("Enter a search term.");
     return;
   }
 
@@ -33,6 +33,8 @@ async function searchGames() {
 
     const data = await response.json();
 
+    console.log(data);
+
     renderResults(data.results || []);
 
   } catch (err) {
@@ -44,15 +46,6 @@ async function searchGames() {
   }
 }
 
-async function checkRequest(eventId) {
-
-  const response = await fetch(
-    `${API_URL}?mode=reschedule_find&event_id=${eventId}`
-  );
-
-  return response.json();
-}
-
 async function createRequest(eventId) {
 
   const response = await fetch(
@@ -60,6 +53,31 @@ async function createRequest(eventId) {
   );
 
   return response.json();
+}
+
+function formatDate(value) {
+
+  if (!value) return "";
+
+  const d = new Date(value);
+
+  if (isNaN(d.getTime())) return value;
+
+  return d.toLocaleDateString();
+}
+
+function formatTime(value) {
+
+  if (!value) return "";
+
+  const d = new Date(value);
+
+  if (isNaN(d.getTime())) return value;
+
+  return d.toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit"
+  });
 }
 
 async function renderResults(games) {
@@ -76,11 +94,23 @@ async function renderResults(games) {
 
   for (const game of games) {
 
-    const requestInfo =
-      await checkRequest(game.event_id);
-
     const card = document.createElement("div");
     card.className = "game-card";
+
+    const buttonClass =
+      game.request_exists
+        ? "btn-primary"
+        : "btn-success";
+
+    const buttonText =
+      game.request_exists
+        ? "Open Request"
+        : "Create Request";
+
+    const statusText =
+      game.request_exists
+        ? `✅ Existing Request (${game.request_id})`
+        : "➕ No Request Exists";
 
     card.innerHTML = `
       <div class="game-title">
@@ -88,33 +118,40 @@ async function renderResults(games) {
       </div>
 
       <div class="game-details">
-        Opponent: ${game.opponent_town}<br>
-        Division: ${game.division}<br>
-        Event ID: ${game.event_id}
+
+        <strong>Opponent:</strong>
+        ${game.opponent_town}
+        <br>
+
+        <strong>Date:</strong>
+        ${formatDate(game.date)}
+        <br>
+
+        <strong>Time:</strong>
+        ${formatTime(game.start_time)}
+        <br>
+
+        <strong>Division:</strong>
+        ${game.division}
+        <br>
+
+        <strong>Field:</strong>
+        ${game.friendly_field_name}
+        <br>
+
+        <strong>Game ID:</strong>
+        ${game.event_id}
+
       </div>
 
       <div class="request-status">
-        ${
-          requestInfo.exists
-          ? "✅ Existing Request Found"
-          : "➕ No Request Exists"
-        }
+        ${statusText}
       </div>
 
       <br>
 
-      <button
-        class="btn ${
-          requestInfo.exists
-          ? "btn-primary"
-          : "btn-success"
-        }"
-      >
-        ${
-          requestInfo.exists
-          ? "Open Request"
-          : "Create Request"
-        }
+      <button class="btn ${buttonClass}">
+        ${buttonText}
       </button>
     `;
 
@@ -122,32 +159,51 @@ async function renderResults(games) {
 
     button.addEventListener("click", async () => {
 
-      if (requestInfo.exists) {
+      if (game.request_exists) {
 
         alert(
-          `Request already exists.\n\nRequest ID: ${requestInfo.request.request_id}`
+          `Request already exists.\n\nRequest ID: ${game.request_id}`
         );
 
         return;
       }
 
-      const result =
-        await createRequest(game.event_id);
+      button.disabled = true;
+      button.textContent = "Creating...";
 
-      if (result.success) {
+      try {
 
-        alert(
-          `Request Created\n\n${result.request_id}`
-        );
+        const result =
+          await createRequest(game.event_id);
 
-        searchGames();
+        if (result.success) {
 
-      } else {
+          alert(
+            `Request Created\n\n${result.request_id}`
+          );
 
-        alert(
-          result.message || "Failed."
-        );
+          searchGames();
+
+        } else {
+
+          alert(
+            result.message || "Unable to create request."
+          );
+
+          button.disabled = false;
+          button.textContent = "Create Request";
+        }
+
+      } catch (err) {
+
+        console.error(err);
+
+        alert("Error creating request.");
+
+        button.disabled = false;
+        button.textContent = "Create Request";
       }
+
     });
 
     resultsDiv.appendChild(card);
