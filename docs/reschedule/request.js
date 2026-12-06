@@ -1,11 +1,10 @@
 const API_URL =
   "https://script.google.com/macros/s/AKfycbw8I1iEPXe6wcjmxZgJhi4o8FcmT-RArORAiFYeRtWeUwRx34wvNw-tj3-tP2ts0ugl/exec";
 
-const params =
-  new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window.location.search);
 
-const eventId =
-  params.get("event_id");
+const eventId = params.get("event_id");
+const requestId = params.get("request_id");
 
 let currentGame = null;
 
@@ -13,9 +12,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loadGame();
 
-  document.addEventListener("input", () => {
-    updatePreview();
-  });
+  document.addEventListener("input", updatePreview);
+
+  const saveBtn = document.getElementById("saveBtn");
+
+  if (saveBtn) {
+    saveBtn.addEventListener("click", saveDraft);
+  }
 
 });
 
@@ -37,7 +40,6 @@ async function loadGame() {
 
     document.getElementById("gameInfo").innerHTML =
       "<strong>Unable to load game.</strong>";
-
   }
 
 }
@@ -46,8 +48,9 @@ function renderGame() {
 
   if (!currentGame) return;
 
-  const isHome = currentGame.hola_is_home === true ||
-                 currentGame.hola_is_home === "TRUE";
+  const isHome =
+    currentGame.hola_is_home === true ||
+    currentGame.hola_is_home === "TRUE";
 
   document.getElementById("gameInfo").innerHTML = `
 
@@ -86,7 +89,7 @@ function renderGame() {
         <h3>Home Game Guidance</h3>
 
         <p>
-          HAYSA currently controls the location.
+          HAYSA currently controls the field assignment.
         </p>
 
         <p>
@@ -94,16 +97,10 @@ function renderGame() {
         </p>
 
         <p>
-          Review HAYSA field availability,
-          identify options,
-          and coordinate with the opposing coach.
+          Review field availability, identify options,
+          and coordinate with the opposing coach before
+          submitting the change.
         </p>
-
-        <button
-          class="btn btn-primary"
-          onclick="window.open('../scheduler/', '_blank')">
-          Open HAYSA Availability Calendar
-        </button>
 
       </div>
       `
@@ -121,7 +118,8 @@ function renderGame() {
 
         <p>
           Contact the opposing coach and determine
-          available dates, times and fields.
+          available dates, times and fields before
+          submitting the request.
         </p>
 
       </div>
@@ -157,7 +155,7 @@ function updatePreview() {
       ? "HOME"
       : "AWAY";
 
-  const output = `
+  document.getElementById("preview").innerHTML = `
 
     <div class="comparison-grid">
 
@@ -170,10 +168,12 @@ function updatePreview() {
         </p>
 
         <p>
+          Opponent:
           ${currentGame.opponent_town}
         </p>
 
         <p>
+          Field:
           ${currentGame.friendly_field_name}
         </p>
 
@@ -184,18 +184,23 @@ function updatePreview() {
         <h3>PROPOSED GAME</h3>
 
         <p>
-          <strong>${proposedHomeAway.toUpperCase()}</strong>
+          <strong>
+            ${proposedHomeAway.toUpperCase()}
+          </strong>
         </p>
 
         <p>
+          Date:
           ${newDate || "(No Date Selected)"}
         </p>
 
         <p>
+          Time:
           ${newTime || "(No Time Selected)"}
         </p>
 
         <p>
+          Field:
           ${newField || "(No Field Selected)"}
         </p>
 
@@ -212,7 +217,93 @@ function updatePreview() {
 
   `;
 
-  document.getElementById("preview").innerHTML =
-    output;
+}
+
+async function saveDraft() {
+
+  try {
+
+    const newDate =
+      document.getElementById("newDate")?.value || "";
+
+    const newTime =
+      document.getElementById("newTime")?.value || "";
+
+    const newField =
+      document.getElementById("newField")?.value || "";
+
+    const reason =
+      document.getElementById("reason")?.value || "";
+
+    const proposedHomeAway =
+      document.querySelector(
+        'input[name="homeAway"]:checked'
+      )?.value || "";
+
+    const coachContacted =
+      document.getElementById("coachContacted")
+        ?.checked || false;
+
+    const agreementReached =
+      document.getElementById("agreementReached")
+        ?.checked || false;
+
+    const response = await fetch(
+
+      `${API_URL}?mode=save_draft` +
+
+      `&event_id=${encodeURIComponent(eventId)}` +
+
+      `&new_date=${encodeURIComponent(newDate)}` +
+
+      `&new_time=${encodeURIComponent(newTime)}` +
+
+      `&new_field=${encodeURIComponent(newField)}` +
+
+      `&reason=${encodeURIComponent(reason)}` +
+
+      `&home_away_proposed=${encodeURIComponent(proposedHomeAway)}` +
+
+      `&other_coach_contacted=${coachContacted}` +
+
+      `&agreement_confirmed=${agreementReached}`
+
+    );
+
+    const result =
+      await response.json();
+
+    const status =
+      document.getElementById("saveStatus");
+
+    if (!status) return;
+
+    if (result.success) {
+
+      status.innerHTML =
+        "<span style='color:green'><strong>Draft Saved</strong></span>";
+
+    } else {
+
+      status.innerHTML =
+        `<span style='color:red'><strong>${result.message || "Save Failed"}</strong></span>`;
+
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
+    const status =
+      document.getElementById("saveStatus");
+
+    if (status) {
+
+      status.innerHTML =
+        "<span style='color:red'><strong>Error Saving Draft</strong></span>";
+
+    }
+
+  }
 
 }
