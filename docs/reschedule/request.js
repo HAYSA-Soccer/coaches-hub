@@ -155,6 +155,46 @@ function updatePreview() {
       ? "HOME"
       : "AWAY";
 
+  const currentDate =
+    currentGame.date
+      ? new Date(currentGame.date).toLocaleDateString()
+      : "";
+
+  const currentTime =
+    currentGame.start_time
+      ? new Date(currentGame.start_time).toLocaleTimeString(
+          [],
+          {
+            hour: "numeric",
+            minute: "2-digit"
+          }
+        )
+      : "";
+
+  const changes = [];
+
+  if (newDate) {
+    changes.push("✅ Date Changed");
+  }
+
+  if (newTime) {
+    changes.push("✅ Time Changed");
+  }
+
+  if (
+    newField &&
+    newField !== currentGame.friendly_field_name
+  ) {
+    changes.push("✅ Field Changed");
+  }
+
+  if (
+    proposedHomeAway.toUpperCase() !==
+    originalHomeAway
+  ) {
+    changes.push("✅ Home/Away Changed");
+  }
+
   document.getElementById("preview").innerHTML = `
 
     <div class="comparison-grid">
@@ -170,6 +210,16 @@ function updatePreview() {
         <p>
           Opponent:
           ${currentGame.opponent_town}
+        </p>
+
+        <p>
+          Date:
+          ${currentDate}
+        </p>
+
+        <p>
+          Time:
+          ${currentTime}
         </p>
 
         <p>
@@ -210,6 +260,16 @@ function updatePreview() {
 
     <hr>
 
+    <h3>Changes Detected</h3>
+
+    ${
+      changes.length
+        ? changes.join("<br>")
+        : "No changes entered yet."
+    }
+
+    <hr>
+
     <p>
       <strong>Reason:</strong>
       ${reason}
@@ -218,7 +278,6 @@ function updatePreview() {
   `;
 
 }
-
 async function saveDraft() {
 
   try {
@@ -286,7 +345,8 @@ async function saveDraft() {
     } else {
 
       status.innerHTML =
-        `<span style='color:red'><strong>${result.message || "Save Failed"}</strong></span>`;
+         `<span style='color:red'><strong>${result.message || "Save Failed"}</strong></span>
+   <br><small>Try returning to the game list and reopening the request.</small>`;
 
     }
 
