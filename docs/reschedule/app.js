@@ -152,7 +152,7 @@ async function renderResults(games) {
 
     const button = card.querySelector("button");
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
     
       if (game.request_exists) {
     
@@ -162,8 +162,31 @@ async function renderResults(games) {
         return;
       }
     
-      window.location =
-        `request.html?event_id=${game.event_id}`;
+      try {
+    
+        const response = await fetch(
+          `${API_URL}?mode=reschedule_create&event_id=${game.event_id}`
+        );
+    
+        const result = await response.json();
+    
+        if (!result.success) {
+    
+          alert(result.message || "Unable to create draft.");
+    
+          return;
+        }
+    
+        window.location =
+          `request.html?event_id=${game.event_id}&request_id=${result.request_id}`;
+    
+      } catch (err) {
+    
+        console.error(err);
+    
+        alert("Unable to create request.");
+    
+      }
     
     });
 
