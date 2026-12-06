@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Reschedule Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Reschedule Assistant</h1>
+
+  <div id="gameInfo" class="game-card">
+    Loading...
+  </div>
+
+  <div class="game-card">
+
+    <h2>Step 1 - Current Situation</h2>
+
+    <div id="guidance"></div>
+
+  </div>
+
+  <div class="game-card">
+
+    <h2>Step 2 - Confirmation</h2>
+
+    <label>
+      <input type="checkbox" id="coachContacted">
+      I have contacted the opposing coach
+    </label>
+
+    <br><br>
+
+    <label>
+      <input type="checkbox" id="agreementReached">
+      We have agreed on the new game details
+    </label>
+
+  </div>
+
+  <div class="game-card">
+
+    <h2>Step 3 - Proposed Change</h2>
+
+    <label>New Date</label>
+    <input type="date" id="newDate">
+
+    <br><br>
+
+    <label>New Time</label>
+    <input type="time" id="newTime">
+
+    <br><br>
+
+    <label>New Field</label>
+    <input type="text" id="newField">
+
+    <br><br>
+
+    <label>Will the game remain HOME?</label>
+
+    <br>
+
+    <input type="radio" name="homeAway" value="home" checked>
+    Home
+
+    <input type="radio" name="homeAway" value="away">
+    Away
+
+    <br><br>
+
+    <label>Reason</label>
+
+    <select id="reason">
+      <option>Weather</option>
+      <option>Field Issue</option>
+      <option>Coach Availability</option>
+      <option>Mutual Agreement</option>
+      <option>Other</option>
+    </select>
+
+  </div>
+
+  <div class="game-card">
+
+    <h2>Step 4 - Review</h2>
+
+    <div id="preview"></div>
+
+  </div>
+
+  <div class="game-card">
+
+    <button id="saveBtn" class="btn btn-success">
+      Save Draft
+    </button>
+
+  </div>
+
+</div>
+
+<script src="request.js"></script>
+
+</body>
+</html>
