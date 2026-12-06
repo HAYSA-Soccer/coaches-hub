@@ -4,13 +4,16 @@ const API_URL =
 const params = new URLSearchParams(window.location.search);
 
 const eventId = params.get("event_id");
-const requestId = params.get("request_id");
+
+let requestId = params.get("request_id");
 
 let currentGame = null;
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
-  loadGame();
+  await ensureDraftExists();
+
+  await loadGame();
 
   document.addEventListener("input", updatePreview);
 
@@ -21,6 +24,65 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
+
+async function ensureDraftExists() {
+
+  if (requestId) {
+
+    console.log(
+      "Existing draft found:",
+      requestId
+    );
+
+    return;
+  }
+
+  try {
+
+    console.log(
+      "Creating draft for event:",
+      eventId
+    );
+
+    const response = await fetch(
+      `${API_URL}?mode=reschedule_create&event_id=${eventId}`
+    );
+
+    const result = await response.json();
+
+    console.log(
+      "Draft creation result:",
+      result
+    );
+
+    if (!result.success) {
+
+      alert(
+        result.message ||
+        "Unable to create draft request."
+      );
+
+      return;
+    }
+
+    requestId = result.request_id;
+
+    console.log(
+      "Draft successfully created:",
+      requestId
+    );
+
+  } catch (err) {
+
+    console.error(err);
+
+    alert(
+      "Unable to initialize draft request."
+    );
+
+  }
+
+}
 
 async function loadGame() {
 
