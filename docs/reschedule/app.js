@@ -5,6 +5,15 @@ const searchBtn = document.getElementById("searchBtn");
 const searchInput = document.getElementById("searchInput");
 const resultsDiv = document.getElementById("results");
 
+const filterBar =
+  document.getElementById("filterBar");
+
+let allGames = [];
+
+let activeTeamFilter = "ALL";
+
+
+
 searchBtn.addEventListener("click", searchGames);
 
 searchInput.addEventListener("keydown", (e) => {
@@ -35,7 +44,11 @@ async function searchGames() {
 
     console.log(data);
 
-    renderResults(data.results || []);
+    allGames = data.results || [];
+    
+    buildFilters(allGames);
+    
+    renderResults(allGames);
 
   } catch (err) {
 
@@ -193,4 +206,107 @@ async function renderResults(games) {
 
     resultsDiv.appendChild(card);
   }
+}
+
+function buildFilters(games) {
+
+  if (!filterBar) return;
+
+  const teams =
+    [...new Set(
+      games.map(g => g.haysa_team)
+    )];
+
+  filterBar.innerHTML = "";
+
+  filterBar.style.display = "flex";
+
+  const allChip =
+    createFilterChip(
+      `All (${games.length})`,
+      "ALL"
+    );
+
+  allChip.classList.add("active");
+
+  filterBar.appendChild(allChip);
+
+  teams.forEach(team => {
+
+    const count =
+      games.filter(
+        g => g.haysa_team === team
+      ).length;
+
+    const chip =
+      createFilterChip(
+        `${team} (${count})`,
+        team
+      );
+
+    filterBar.appendChild(chip);
+
+  });
+
+}
+
+
+function createFilterChip(
+  label,
+  value
+) {
+
+  const btn =
+    document.createElement("button");
+
+  btn.className =
+    "filter-chip";
+
+  btn.textContent =
+    label;
+
+  btn.addEventListener(
+    "click",
+    () => {
+
+      activeTeamFilter =
+        value;
+
+      document
+        .querySelectorAll(".filter-chip")
+        .forEach(chip =>
+          chip.classList.remove("active")
+        );
+
+      btn.classList.add("active");
+
+      applyFilters();
+
+    }
+  );
+
+  return btn;
+
+}
+
+function applyFilters() {
+
+  let filtered =
+    [...allGames];
+
+  if (
+    activeTeamFilter !== "ALL"
+  ) {
+
+    filtered =
+      filtered.filter(
+        g =>
+          g.haysa_team ===
+          activeTeamFilter
+      );
+
+  }
+
+  renderResults(filtered);
+
 }
