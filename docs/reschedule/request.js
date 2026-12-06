@@ -187,6 +187,30 @@ function renderGame() {
       </div>
       `;
 
+  const homeRadio =
+    document.querySelector(
+      'input[name="homeAway"][value="home"]'
+    );
+
+  const awayRadio =
+    document.querySelector(
+      'input[name="homeAway"][value="away"]'
+    );
+
+  if (isHome) {
+
+    if (homeRadio) {
+      homeRadio.checked = true;
+    }
+
+  } else {
+
+    if (awayRadio) {
+      awayRadio.checked = true;
+    }
+
+  }
+
   updatePreview();
 
 }
