@@ -848,23 +848,108 @@ async function loadRequest() {
     const request =
       result.request;
 
-    currentRequest = request;
-    renderWorkflowSummary();
-    
+    currentRequest =
+      request;
 
-    // Restore fields
+    // Restore Eligibility
 
-    if (request.reason) {
+    const reasonField =
+      document.getElementById(
+        "reason"
+      );
 
-      const reasonField =
-        document.getElementById(
-          "reason"
-        );
+    if (
+      reasonField &&
+      request.reason
+    ) {
 
-      if (reasonField) {
-        reasonField.value =
-          request.reason;
-      }
+      reasonField.value =
+        request.reason;
+
+    }
+
+    // Restore Coach Contact
+
+    document.getElementById(
+      "opposingCoachName"
+    )?.setAttribute(
+      "value",
+      request.opposing_coach_name || ""
+    );
+
+    const coachName =
+      document.getElementById(
+        "opposingCoachName"
+      );
+
+    if (coachName) {
+      coachName.value =
+        request.opposing_coach_name || "";
+    }
+
+    const outreach =
+      document.getElementById(
+        "initialOutreachDate"
+      );
+
+    if (outreach) {
+      outreach.value =
+        request.initial_outreach_date || "";
+    }
+
+    const responseDate =
+      document.getElementById(
+        "responseReceivedDate"
+      );
+
+    if (responseDate) {
+      responseDate.value =
+        request.response_received_date || "";
+    }
+
+    const coachStatus =
+      document.getElementById(
+        "coachContactStatus"
+      );
+
+    if (coachStatus) {
+      coachStatus.value =
+        request.coach_contact_status || "";
+    }
+
+    const coachNotes =
+      document.getElementById(
+        "coachNotes"
+      );
+
+    if (coachNotes) {
+      coachNotes.value =
+        request.coach_notes || "";
+    }
+
+    // Show response date if needed
+
+    if (
+
+      request.coach_contact_status ===
+        "Response Received"
+
+      ||
+
+      request.coach_contact_status ===
+        "Discussions Ongoing"
+
+      ||
+
+      request.coach_contact_status ===
+        "Agreement Reached"
+
+    ) {
+
+      document.getElementById(
+        "responseDateContainer"
+      ).style.display =
+        "block";
 
     }
 
@@ -890,11 +975,40 @@ async function loadRequest() {
 
     }
 
+    else if (
+      request.workflow_step ===
+      "Agreement"
+    ) {
+
+      currentStage =
+        "agreement";
+
+      document.getElementById(
+        "sectionEligibility"
+      ).style.display =
+        "none";
+
+      document.getElementById(
+        "sectionCoachContact"
+      ).style.display =
+        "none";
+
+      document.getElementById(
+        "sectionAgreement"
+      ).style.display =
+        "block";
+
+    }
+
     renderWorkflow();
+
     renderWorkflowSummary();
+
     setupCoachContact();
 
-  } catch (err) {
+  }
+
+  catch (err) {
 
     console.error(
       "loadRequest failed",
@@ -904,7 +1018,6 @@ async function loadRequest() {
   }
 
 }
-
 
 function setupCoachContact() {
 
