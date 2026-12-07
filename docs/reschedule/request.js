@@ -82,11 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     .getElementById("generateForm")
     ?.addEventListener(
       "click",
-      () => {
-  
-        alert("clicked");
-  
-      }
+      generateSSSLForm
     );
 
     
