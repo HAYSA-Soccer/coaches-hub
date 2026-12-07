@@ -1,3 +1,6 @@
+console.log("REQUEST.JS VERSION TEST 1");
+
+
 const workflowStages = [
 
   "eligibility",
@@ -447,11 +450,6 @@ function renderGame() {
         No Change
         </p>
         
-        <p>
-        <strong>Status:</strong>
-        ${currentRequest.coach_contact_status || "Pending"}
-        </p>
-  
         <p>
         <strong>Status:</strong>
         ${currentRequest.coach_contact_status || "Pending"}
