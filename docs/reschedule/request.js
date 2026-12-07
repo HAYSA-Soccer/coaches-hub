@@ -257,12 +257,32 @@ function renderWorkflowSummary() {
   if (agreement) {
 
     if (
-      currentRequest.new_date &&
+      currentRequest.new_date ||
       currentRequest.new_time
     ) {
   
+      const proposalDate =
+        currentRequest.new_date
+          ? new Date(
+              currentRequest.new_date
+            ).toLocaleDateString()
+          : "No Date Change";
+  
+      const proposalTime =
+        currentRequest.new_time
+          ? new Date(
+              `2000-01-01T${currentRequest.new_time}`
+            ).toLocaleTimeString(
+                [],
+                {
+                  hour: "numeric",
+                  minute: "2-digit"
+                }
+              )
+          : "No Time Change";
+  
       agreement.textContent =
-        `${currentRequest.new_date} @ ${currentRequest.new_time}`;
+        `${proposalDate} | ${proposalTime}`;
   
     }
     else {
@@ -448,12 +468,30 @@ function renderGame() {
   
         <p>
         <strong>Date:</strong>
-        ${currentRequest.new_date || "(not set)"}
+        ${
+          currentRequest.new_date
+            ? new Date(
+                currentRequest.new_date
+              ).toLocaleDateString()
+            : "No Change"
+        }
         </p>
   
         <p>
         <strong>Time:</strong>
-        ${currentRequest.new_time || "(not set)"}
+        ${
+          currentRequest.new_time
+            ? new Date(
+                `2000-01-01T${currentRequest.new_time}`
+              ).toLocaleTimeString(
+                  [],
+                  {
+                    hour: "numeric",
+                    minute: "2-digit"
+                  }
+                )
+            : "No Change"
+        }
         </p>
   
         <p>
