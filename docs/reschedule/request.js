@@ -90,14 +90,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
 
 
-  document
-    .getElementById(
-      "generateForm"
-    )
-    ?.addEventListener(
-      "click",
-      generateSSSLForm
-    );
+  // document
+  //   .getElementById(
+  //     "generateForm"
+  //   )
+  //   ?.addEventListener(
+  //     "click",
+  //     () => generateSSSLForm()
+  //   );
 
   
   document
