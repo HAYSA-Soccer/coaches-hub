@@ -1584,4 +1584,13 @@ function buildSSSLForm() {
 
   };
 
+
+
+
+  function generateSSSLForm() {
+
+  console.log(
+    "Generate form clicked"
+  );
+
 }
