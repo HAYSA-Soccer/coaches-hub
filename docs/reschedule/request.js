@@ -1324,19 +1324,17 @@ function updateProposalFields() {
 
     dateField.disabled =
       !changeDate;
-  
+
     if (!changeDate) {
-  
+
       dateField.value =
         currentGame.date
-          ? new Date(currentGame.date)
+          ? new Date(
+              currentGame.date
+            )
               .toISOString()
               .split("T")[0]
           : "";
-  
-    }
-  
-  }
 
     }
 
@@ -1346,30 +1344,46 @@ function updateProposalFields() {
 
     timeField.disabled =
       !changeTime;
-  
+
     if (!changeTime) {
-  
+
       const d =
         currentGame.start_time
           ? new Date(
               currentGame.start_time
             )
           : null;
-  
+
       if (d) {
-  
+
         timeField.value =
-          String(d.getHours())
-            .padStart(2, "0")
+          String(
+            d.getHours()
+          ).padStart(2, "0")
           + ":"
-          + String(d.getMinutes())
-              .padStart(2, "0");
-  
+          + String(
+              d.getMinutes()
+            ).padStart(2, "0");
+
       }
-  
+
     }
-  
+
   }
 
+  if (fieldField) {
+
+    fieldField.disabled =
+      !changeField;
+
+    if (!changeField) {
+
+      fieldField.value =
+        currentGame.friendly_field_name ||
+        "";
+
+    }
+
+  }
 
 }
