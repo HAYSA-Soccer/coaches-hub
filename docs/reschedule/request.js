@@ -68,7 +68,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       "change",
       updateProposalFields
     );
+
+  document
+    .getElementById(
+      "continueForm"
+    )
+    ?.addEventListener(
+      "click",
+      advanceToSubmit
+    );
   
+  
+    
     
   document
     .getElementById(
@@ -275,6 +286,29 @@ function renderWorkflowSummary() {
 }
 
 }
+
+
+
+function advanceToSubmit() {
+
+  currentStage =
+    "submit";
+
+  renderWorkflow();
+
+  document.getElementById(
+    "sectionForm"
+  ).style.display =
+    "none";
+
+  document.getElementById(
+    "sectionSubmit"
+  ).style.display =
+    "block";
+
+}
+
+
 
 function renderWorkflow() {
 
