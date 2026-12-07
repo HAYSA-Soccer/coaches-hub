@@ -1071,10 +1071,9 @@ async function loadRequest() {
 
     }
 
+    renderGame();
     renderWorkflow();
-
     renderWorkflowSummary();
-
     setupCoachContact();
 
   }
