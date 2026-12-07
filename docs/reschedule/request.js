@@ -839,6 +839,8 @@ async function loadRequest() {
       result.request;
 
     currentRequest = request;
+    renderWorkflowSummary();
+    
 
     // Restore fields
 
