@@ -645,33 +645,6 @@ async function saveDraft() {
 
 }
 
-
-function updateWorkflowProgress() {
-
-  const checks = [
-
-    document.getElementById(
-      "contactedHAYSA"
-    )?.checked,
-
-    document.getElementById(
-      "coachInfoReceived"
-    )?.checked,
-
-    document.getElementById(
-      "coachContacted"
-    )?.checked,
-
-    document.getElementById(
-      "agreementReached"
-    )?.checked,
-
-    document.getElementById(
-      "fieldReviewComplete"
-    )?.checked
-
-  ];
-
   const completed =
     checks.filter(Boolean).length;
 
@@ -988,31 +961,3 @@ function setupCoachContact() {
 
 }
 
-
-function updateWorkflowHeader() {
-
-  if (!currentRequest) return;
-
-  document.getElementById(
-    "eligibilitySummary"
-  ).textContent =
-
-    currentRequest.reason ||
-    "Pending";
-
-  document.getElementById(
-    "coachContactSummary"
-  ).textContent =
-
-    currentRequest.coach_contact_status ||
-    "Not Started";
-
-  document.getElementById(
-    "agreementSummary"
-  ).textContent =
-
-    currentRequest.agreement_confirmed
-      ? "Completed"
-      : "Pending";
-
-}
