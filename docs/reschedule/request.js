@@ -1031,7 +1031,10 @@ async function loadRequest() {
 
     if (outreach) {
       outreach.value =
-        request.initial_outreach_date || "";
+        request.initial_outreach_date
+          ? String(request.initial_outreach_date)
+              .split("T")[0]
+          : "";
     }
 
     const responseDate =
@@ -1041,7 +1044,10 @@ async function loadRequest() {
 
     if (responseDate) {
       responseDate.value =
-        request.response_received_date || "";
+        request.response_received_date
+          ? String(request.response_received_date)
+              .split("T")[0]
+          : "";
     }
 
     const coachStatus =
