@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await loadGame();
   await loadRequest();
+  updateProposalFields();
   renderWorkflow();
 
   document
@@ -44,7 +45,28 @@ document.addEventListener("DOMContentLoaded", async () => {
       advanceToCoachContact
     );
 
+  document
+    .getElementById("changeDate")
+    ?.addEventListener(
+      "change",
+      updateProposalFields
+    );
   
+  document
+    .getElementById("changeTime")
+    ?.addEventListener(
+      "change",
+      updateProposalFields
+    );
+  
+  document
+    .getElementById("changeField")
+    ?.addEventListener(
+      "change",
+      updateProposalFields
+    );
+  
+    
   document
     .getElementById(
       "continueCoachContact"
@@ -1260,5 +1282,81 @@ async function advanceToAgreement() {
     "sectionAgreement"
   ).style.display =
     "block";
+
+}
+
+
+function updateProposalFields() {
+
+  if (!currentGame) return;
+
+  const changeDate =
+    document.getElementById(
+      "changeDate"
+    )?.checked;
+
+  const changeTime =
+    document.getElementById(
+      "changeTime"
+    )?.checked;
+
+  const changeField =
+    document.getElementById(
+      "changeField"
+    )?.checked;
+
+  const dateField =
+    document.getElementById(
+      "newDate"
+    );
+
+  const timeField =
+    document.getElementById(
+      "newTime"
+    );
+
+  const fieldField =
+    document.getElementById(
+      "newField"
+    );
+
+  if (dateField) {
+
+    dateField.disabled =
+      !changeDate;
+
+    if (!changeDate) {
+
+      dateField.value =
+        currentGame.date
+          ? new Date(currentGame.date)
+              .toISOString()
+              .split("T")[0]
+          : "";
+
+    }
+
+  }
+
+  if (timeField) {
+
+    timeField.disabled =
+      !changeTime;
+
+  }
+
+  if (fieldField) {
+
+    fieldField.disabled =
+      !changeField;
+
+    if (!changeField) {
+
+      fieldField.value =
+        currentGame.friendly_field_name || "";
+
+    }
+
+  }
 
 }
