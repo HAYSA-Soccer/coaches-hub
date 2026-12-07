@@ -240,3 +240,27 @@ h1 {
   font-size: 0.95rem;
 
 }
+
+
+
+.workflow-step {
+
+  min-width: 140px;
+
+  text-align: center;
+
+}
+
+.workflow-title {
+
+  font-weight: bold;
+
+}
+
+.workflow-detail {
+
+  font-size: 0.8rem;
+
+  margin-top: 4px;
+
+}
