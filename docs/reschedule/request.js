@@ -1433,3 +1433,80 @@ function backToCoachContact() {
     "block";
 
 }
+
+
+async function saveAgreement() {
+
+  const newDate =
+    document.getElementById(
+      "newDate"
+    )?.value || "";
+
+  const newTime =
+    document.getElementById(
+      "newTime"
+    )?.value || "";
+
+  const newField =
+    document.getElementById(
+      "newField"
+    )?.value || "";
+
+  const agreement =
+    document.getElementById(
+      "agreementReached"
+    )?.checked || false;
+
+  const response =
+    await fetch(
+
+      `${API_URL}?mode=save_draft`
+
+      + `&event_id=${encodeURIComponent(eventId)}`
+
+      + `&new_date=${encodeURIComponent(newDate)}`
+
+      + `&new_time=${encodeURIComponent(newTime)}`
+
+      + `&new_field=${encodeURIComponent(newField)}`
+
+      + `&agreement_confirmed=${agreement}`
+
+      + `&workflow_step=Agreement`
+
+    );
+
+  const result =
+    await response.json();
+
+  if (result.success) {
+
+    alert(
+      "Proposal saved."
+    );
+
+  }
+
+}
+
+
+async function advanceToForm() {
+
+  await saveAgreement();
+
+  currentStage =
+    "form";
+
+  renderWorkflow();
+
+  document.getElementById(
+    "sectionAgreement"
+  ).style.display =
+    "none";
+
+  document.getElementById(
+    "sectionForm"
+  ).style.display =
+    "block";
+
+}
