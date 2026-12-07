@@ -88,6 +88,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       "click",
       saveCoachContact
     );
+
+
+  document
+    .getElementById(
+      "generateForm"
+    )
+    ?.addEventListener(
+      "click",
+      generateSSSLForm
+    );
+
   
   document
     .getElementById(
