@@ -132,46 +132,64 @@ function renderWorkflowSummary() {
 
   if (!currentRequest) return;
 
-  const summary =
+  const eligibility =
     document.getElementById(
-      "workflowSummary"
+      "eligibilitySummary"
     );
 
-  if (!summary) return;
+  const coach =
+    document.getElementById(
+      "coachContactSummary"
+    );
 
-  summary.innerHTML = `
+  const agreement =
+    document.getElementById(
+      "agreementSummary"
+    );
 
-    <strong>Eligibility</strong><br>
-    ${currentRequest.reason || "Pending"}
+  if (eligibility) {
 
-    <br><br>
+    eligibility.textContent =
 
-    <strong>Coach Contact</strong><br>
+      currentRequest.reason ||
 
-    ${
+      "Pending";
 
-      currentRequest.coach_contact_status
-      ||
+  }
 
-      "Not Started"
+  if (coach) {
+
+    if (
+      currentRequest.opposing_coach_name
+    ) {
+
+      coach.textContent =
+
+        currentRequest.coach_contact_status ||
+
+        "In Progress";
+
+    }
+    else {
+
+      coach.textContent =
+        "Not Started";
 
     }
 
-    <br><br>
+  }
 
-    <strong>Agreement</strong><br>
+  if (agreement) {
 
-    ${
+    agreement.textContent =
 
       currentRequest.agreement_confirmed
 
         ? "Completed"
 
-        : "Pending"
+        : "Pending";
 
-    }
-
-  `;
+  }
 
 }
 
