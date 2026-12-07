@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   await ensureDraftExists();
 
   await loadGame();
-
+  await loadRequest();
   renderWorkflow();
 
   document
@@ -784,5 +784,79 @@ async function advanceToCoachContact() {
     "sectionCoachContact"
   ).style.display =
     "block";
+
+}
+
+
+async function loadRequest() {
+
+  try {
+
+    const response =
+      await fetch(
+        `${API_URL}?mode=reschedule_find&event_id=${eventId}`
+      );
+
+    const result =
+      await response.json();
+
+    if (
+      !result.exists ||
+      !result.request
+    ) {
+      return;
+    }
+
+    const request =
+      result.request;
+
+    // Restore fields
+
+    if (request.reason) {
+
+      const reasonField =
+        document.getElementById(
+          "reason"
+        );
+
+      if (reasonField) {
+        reasonField.value =
+          request.reason;
+      }
+
+    }
+
+    // Restore workflow stage
+
+    if (
+      request.workflow_step ===
+      "Coach Contact"
+    ) {
+
+      currentStage =
+        "coach_contact";
+
+      document.getElementById(
+        "sectionEligibility"
+      ).style.display =
+        "none";
+
+      document.getElementById(
+        "sectionCoachContact"
+      ).style.display =
+        "block";
+
+    }
+
+    renderWorkflow();
+
+  } catch (err) {
+
+    console.error(
+      "loadRequest failed",
+      err
+    );
+
+  }
 
 }
