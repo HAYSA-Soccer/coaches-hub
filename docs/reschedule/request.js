@@ -78,13 +78,40 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   
   document
-  .getElementById(
-    "saveCoachContact"
-  )
-  ?.addEventListener(
-    "click",
-    saveCoachContact
-  );
+    .getElementById(
+      "saveCoachContact"
+    )
+    ?.addEventListener(
+      "click",
+      saveCoachContact
+    );
+  
+  document
+    .getElementById(
+      "saveAgreement"
+    )
+    ?.addEventListener(
+      "click",
+      saveAgreement
+    );
+
+  document
+    .getElementById(
+      "continueAgreement"
+    )
+    ?.addEventListener(
+      "click",
+      advanceToForm
+    );
+  
+  document
+    .getElementById(
+      "backToCoachContact"
+    )
+    ?.addEventListener(
+      "click",
+      backToCoachContact
+    );
   
     
 
