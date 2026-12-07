@@ -139,33 +139,94 @@
 
     <h2>Step 2 - Coach Contact</h2>
 
+    <p>
+    
+    The goal of this step is to establish
+    communication with the opposing coach.
+    
+    If contact information is needed,
+    contact the HAYSA Registrar or President.
+    
+    </p>
+    
     <label>
-      <input
-        type="checkbox"
-        id="contactedHAYSA">
-
-      Contacted HAYSA Board
+      Opposing Coach Name
     </label>
-
+    
+    <input
+      type="text"
+      id="opposingCoachName">
+    
     <br><br>
-
+    
     <label>
-      <input
-        type="checkbox"
-        id="coachInfoReceived">
-
-      Received Opposing Coach Information
+      Initial Outreach Date
     </label>
-
+    
+    <input
+      type="date"
+      id="initialOutreachDate">
+    
     <br><br>
-
+    
     <label>
-      <input
-        type="checkbox"
-        id="coachContacted">
-
-      Opposing Coach Contacted
+      Coach Contact Status
     </label>
+    
+    <select
+      id="coachContactStatus">
+    
+      <option value="">
+        Select Status
+      </option>
+    
+      <option>
+        Initial Contact Made
+      </option>
+    
+      <option>
+        Awaiting Response
+      </option>
+    
+      <option>
+        Response Received
+      </option>
+    
+      <option>
+        Discussions Ongoing
+      </option>
+    
+      <option>
+        Agreement Reached
+      </option>
+    
+    </select>
+    
+    <div
+      id="responseDateContainer"
+      style="display:none;">
+    
+      <br>
+    
+      <label>
+        Response Received Date
+      </label>
+    
+      <input
+        type="date"
+        id="responseReceivedDate">
+    
+    </div>
+    
+    <br><br>
+    
+    <button
+      id="continueCoachContact"
+      class="btn btn-primary">
+    
+      Continue To Agreement
+    
+    </button>
 
     <br><br>
 
