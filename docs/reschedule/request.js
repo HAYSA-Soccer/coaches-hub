@@ -25,6 +25,7 @@ const eventId = params.get("event_id");
 let requestId = params.get("request_id");
 
 let currentGame = null;
+let currentRequest = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -123,6 +124,56 @@ async function ensureDraftExists() {
   }
 
 }
+
+
+
+
+function renderWorkflowSummary() {
+
+  if (!currentRequest) return;
+
+  const summary =
+    document.getElementById(
+      "workflowSummary"
+    );
+
+  if (!summary) return;
+
+  summary.innerHTML = `
+
+    <strong>Eligibility:</strong>
+    ${
+      currentRequest.reason ||
+      "Not Started"
+    }
+
+    <br><br>
+
+    <strong>Coach Contact:</strong>
+    ${
+      currentStage ===
+      "coach_contact"
+
+      ? "In Progress"
+
+      : currentRequest.other_coach_contacted
+        ? "Completed"
+        : "Pending"
+    }
+
+    <br><br>
+
+    <strong>Agreement:</strong>
+    ${
+      currentRequest.agreement_confirmed
+        ? "Completed"
+        : "Pending"
+    }
+
+  `;
+
+}
+
 
 
 function renderWorkflow() {
@@ -810,6 +861,8 @@ async function loadRequest() {
     const request =
       result.request;
 
+    currentRequest = request;
+
     // Restore fields
 
     if (request.reason) {
@@ -849,6 +902,7 @@ async function loadRequest() {
     }
 
     renderWorkflow();
+    renderWorkflowSummary();
 
   } catch (err) {
 
