@@ -15,7 +15,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await loadGame();
 
-  document.addEventListener("input", updatePreview);
+  document.addEventListener(
+    "input",
+    () => {
+  
+      updatePreview();
+  
+      updateWorkflowProgress();
+  
+    }
+  );
+
 
   const saveBtn = document.getElementById("saveBtn");
 
