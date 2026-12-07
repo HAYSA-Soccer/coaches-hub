@@ -141,39 +141,39 @@ function renderWorkflowSummary() {
 
   summary.innerHTML = `
 
-    <strong>Eligibility:</strong>
+    <strong>Eligibility</strong><br>
+    ${currentRequest.reason || "Pending"}
+
+    <br><br>
+
+    <strong>Coach Contact</strong><br>
+
     ${
-      currentRequest.reason ||
+
+      currentRequest.coach_contact_status
+      ||
+
       "Not Started"
+
     }
 
     <br><br>
 
-    <strong>Coach Contact:</strong>
+    <strong>Agreement</strong><br>
+
     ${
-      currentStage ===
-      "coach_contact"
 
-      ? "In Progress"
-
-      : currentRequest.other_coach_contacted
-        ? "Completed"
-        : "Pending"
-    }
-
-    <br><br>
-
-    <strong>Agreement:</strong>
-    ${
       currentRequest.agreement_confirmed
+
         ? "Completed"
+
         : "Pending"
+
     }
 
   `;
 
 }
-
 
 
 function renderWorkflow() {
@@ -903,6 +903,7 @@ async function loadRequest() {
 
     renderWorkflow();
     renderWorkflowSummary();
+    setupCoachContact();
 
   } catch (err) {
 
@@ -912,5 +913,59 @@ async function loadRequest() {
     );
 
   }
+
+}
+
+
+function setupCoachContact() {
+
+  const status =
+    document.getElementById(
+      "coachContactStatus"
+    );
+
+  if (!status) return;
+
+  status.addEventListener(
+    "change",
+    () => {
+
+      const container =
+        document.getElementById(
+          "responseDateContainer"
+        );
+
+      if (!container) return;
+
+      if (
+
+        status.value ===
+          "Response Received"
+
+        ||
+
+        status.value ===
+          "Discussions Ongoing"
+
+        ||
+
+        status.value ===
+          "Agreement Reached"
+
+      ) {
+
+        container.style.display =
+          "block";
+
+      }
+      else {
+
+        container.style.display =
+          "none";
+
+      }
+
+    }
+  );
 
 }
