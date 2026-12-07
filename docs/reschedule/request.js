@@ -261,6 +261,8 @@ function renderWorkflowSummary() {
 
 }
 
+}
+
 function renderWorkflow() {
 
   document
