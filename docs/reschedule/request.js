@@ -1,3 +1,20 @@
+const workflowStages = [
+
+  "eligibility",
+
+  "coach_contact",
+
+  "agreement",
+
+  "form",
+
+  "submit"
+
+];
+
+let currentStage =
+  "eligibility";
+
 const API_URL =
   "https://script.google.com/macros/s/AKfycbw8I1iEPXe6wcjmxZgJhi4o8FcmT-RArORAiFYeRtWeUwRx34wvNw-tj3-tP2ts0ugl/exec";
 
@@ -14,6 +31,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   await ensureDraftExists();
 
   await loadGame();
+
+  renderWorkflow();
 
   document.addEventListener(
     "input",
@@ -93,6 +112,88 @@ async function ensureDraftExists() {
   }
 
 }
+
+
+function renderWorkflow() {
+
+  document
+    .querySelectorAll(".workflow-step")
+    .forEach(step =>
+      step.classList.remove(
+        "complete",
+        "current"
+      )
+    );
+
+  const stageMap = {
+
+    eligibility:
+      "stepEligibility",
+
+    coach_contact:
+      "stepCoachContact",
+
+    agreement:
+      "stepAgreement",
+
+    form:
+      "stepForm",
+
+    submit:
+      "stepSubmit"
+
+  };
+
+  const currentIndex =
+    workflowStages.indexOf(
+      currentStage
+    );
+
+  workflowStages.forEach(
+    (stage, index) => {
+
+      const element =
+        document.getElementById(
+          stageMap[stage]
+        );
+
+      if (!element) return;
+
+      if (index < currentIndex) {
+
+        element.classList.add(
+          "complete"
+        );
+
+      }
+      else if (
+        index === currentIndex
+      ) {
+
+        element.classList.add(
+          "current"
+        );
+
+      }
+
+    }
+  );
+
+  const status =
+    document.getElementById(
+      "workflowStatus"
+    );
+
+  if (status) {
+
+    status.textContent =
+      `Step ${currentIndex + 1}
+       of ${workflowStages.length}`;
+
+  }
+
+}
+
 
 async function loadGame() {
 
