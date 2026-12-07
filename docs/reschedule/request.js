@@ -43,6 +43,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       "click",
       advanceToCoachContact
     );
+
+
+  document
+  .getElementById(
+    "saveCoachContact"
+  )
+  ?.addEventListener(
+    "click",
+    saveCoachContact
+  );
   
     
 
@@ -931,3 +941,63 @@ function setupCoachContact() {
 
 }
 
+async function saveCoachContact() {
+
+  const coachName =
+    document.getElementById(
+      "opposingCoachName"
+    )?.value || "";
+
+  const outreachDate =
+    document.getElementById(
+      "initialOutreachDate"
+    )?.value || "";
+
+  const responseDate =
+    document.getElementById(
+      "responseReceivedDate"
+    )?.value || "";
+
+  const status =
+    document.getElementById(
+      "coachContactStatus"
+    )?.value || "";
+
+  const notes =
+    document.getElementById(
+      "coachNotes"
+    )?.value || "";
+
+  const response =
+    await fetch(
+
+      `${API_URL}?mode=save_draft`
+
+      + `&event_id=${encodeURIComponent(eventId)}`
+
+      + `&opposing_coach_name=${encodeURIComponent(coachName)}`
+
+      + `&initial_outreach_date=${encodeURIComponent(outreachDate)}`
+
+      + `&response_received_date=${encodeURIComponent(responseDate)}`
+
+      + `&coach_contact_status=${encodeURIComponent(status)}`
+
+      + `&coach_notes=${encodeURIComponent(notes)}`
+
+      + `&workflow_step=Coach Contact`
+
+    );
+
+  const result =
+    await response.json();
+
+  if (result.success) {
+
+    alert(
+      "Coach Coordination saved."
+    );
+
+  }
+
+}
