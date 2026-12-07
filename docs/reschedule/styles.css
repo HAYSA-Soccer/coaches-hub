@@ -176,3 +176,52 @@ h1 {
   font-weight: bold;
   margin-bottom: 18px;
 }
+
+#workflowSteps {
+
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:16px 0;
+
+}
+
+.workflow-step {
+
+  padding:8px 14px;
+  border-radius:20px;
+  background:#e8eaed;
+  color:#555;
+  font-weight:600;
+
+}
+
+.workflow-step.complete {
+
+  background:#34a853;
+  color:white;
+
+}
+
+.workflow-step.current {
+
+  background:#fbbc04;
+  color:#000;
+
+}
+
+.workflow-arrow {
+
+  color:#888;
+  font-weight:bold;
+
+}
+
+#workflowStatus {
+
+  font-weight:bold;
+  margin-bottom:16px;
+
+}
+
