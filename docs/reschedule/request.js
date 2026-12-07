@@ -1324,15 +1324,19 @@ function updateProposalFields() {
 
     dateField.disabled =
       !changeDate;
-
+  
     if (!changeDate) {
-
+  
       dateField.value =
         currentGame.date
           ? new Date(currentGame.date)
               .toISOString()
               .split("T")[0]
           : "";
+  
+    }
+  
+  }
 
     }
 
