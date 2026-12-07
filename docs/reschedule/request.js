@@ -124,7 +124,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   
       updatePreview();
   
-      updateWorkflowProgress();
   
     }
   );
