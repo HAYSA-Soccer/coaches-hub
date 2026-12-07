@@ -256,10 +256,11 @@ function renderWorkflowSummary() {
 
   if (agreement) {
 
-    if (
-      currentRequest.new_date ||
-      currentRequest.new_time
-    ) {
+    agreement.textContent =
+      "Review Proposal";
+  
+  }
+
   
       const proposalDate =
         currentRequest.new_date
@@ -465,38 +466,25 @@ function renderGame() {
         ? `
   
         <h3>Proposed Change</h3>
-  
+        
         <p>
         <strong>Date:</strong>
-        ${
-          currentRequest.new_date
-            ? new Date(
-                currentRequest.new_date
-              ).toLocaleDateString()
-            : "No Change"
-        }
+        No Change
         </p>
-  
+        
         <p>
         <strong>Time:</strong>
-        ${
-          currentRequest.new_time
-            ? new Date(
-                `2000-01-01T${currentRequest.new_time}`
-              ).toLocaleTimeString(
-                  [],
-                  {
-                    hour: "numeric",
-                    minute: "2-digit"
-                  }
-                )
-            : "No Change"
-        }
+        No Change
         </p>
-  
+        
         <p>
-        <strong>Field:</strong>
-        ${currentRequest.new_field || "(not set)"}
+        <strong>Location:</strong>
+        No Change
+        </p>
+        
+        <p>
+        <strong>Status:</strong>
+        ${currentRequest.coach_contact_status || "Pending"}
         </p>
   
         <p>
