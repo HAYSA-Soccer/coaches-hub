@@ -1532,3 +1532,45 @@ async function advanceToForm() {
     "block";
 
 }
+
+
+function buildSSSLForm() {
+
+  return {
+
+    division:
+      currentGame.division,
+
+    homeTeam:
+      currentGame.haysa_team,
+
+    opponent:
+      currentGame.opponent_town,
+
+    originalDate:
+      currentGame.date,
+
+    originalTime:
+      currentGame.start_time,
+
+    originalField:
+      currentGame.friendly_field_name,
+
+    proposedDate:
+      document.getElementById("newDate").value,
+
+    proposedTime:
+      document.getElementById("newTime").value,
+
+    proposedField:
+      document.getElementById("newField").value,
+
+    reason:
+      document.getElementById("reason").value,
+
+    coachStatus:
+      document.getElementById("coachContactStatus").value
+
+  };
+
+}
