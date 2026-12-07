@@ -695,10 +695,12 @@ function updateEligibilityStatus() {
 }
 
 
-function advanceToCoachContact() {
+async function advanceToCoachContact() {
 
   const reason =
-    document.getElementById("reason")?.value;
+    document.getElementById(
+      "reason"
+    )?.value;
 
   if (!reason) {
 
@@ -710,28 +712,77 @@ function advanceToCoachContact() {
 
   }
 
+  try {
+
+    const response =
+      await fetch(
+
+        `${API_URL}?mode=save_draft` +
+
+        `&event_id=${encodeURIComponent(eventId)}` +
+
+        `&reason=${encodeURIComponent(reason)}` +
+
+        `&workflow_step=Coach Contact`
+
+      );
+
+    const result =
+      await response.json();
+
+    if (!result.success) {
+
+      alert(
+        "Unable to save workflow step."
+      );
+
+      return;
+
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
+    alert(
+      "Unable to save progress."
+    );
+
+    return;
+
+  }
+
   document
-    .getElementById("stepEligibility")
+    .getElementById(
+      "stepEligibility"
+    )
     ?.classList.remove("current");
 
   document
-    .getElementById("stepEligibility")
+    .getElementById(
+      "stepEligibility"
+    )
     ?.classList.add("complete");
 
   document
-    .getElementById("stepCoachContact")
+    .getElementById(
+      "stepCoachContact"
+    )
     ?.classList.add("current");
 
   document.getElementById(
     "workflowStatus"
-  ).textContent = "Step 2 of 5";
+  ).textContent =
+    "Step 2 of 5";
 
   document.getElementById(
     "sectionEligibility"
-  ).style.display = "none";
+  ).style.display =
+    "none";
 
   document.getElementById(
     "sectionCoachContact"
-  ).style.display = "block";
+  ).style.display =
+    "block";
 
 }
