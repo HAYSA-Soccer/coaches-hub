@@ -1579,6 +1579,12 @@ async function advanceToForm() {
 }
 
 
+function generateSSSLForm() {
+
+  alert("Button works!");
+
+}
+
 function buildSSSLForm() {
 
   return {
@@ -1621,51 +1627,51 @@ function buildSSSLForm() {
 }
 
 
-function generateSSSLForm() {
+// function generateSSSLForm() {
 
-  const formData =
-    buildSSSLForm();
+//   const formData =
+//     buildSSSLForm();
 
-  document.getElementById(
-    "generatedForm"
-  ).innerHTML = `
+//   document.getElementById(
+//     "generatedForm"
+//   ).innerHTML = `
 
-    <h3>SSSL Reschedule Request</h3>
+//     <h3>SSSL Reschedule Request</h3>
 
-    <p>
-      <strong>Division:</strong>
-      ${formData.division}
-    </p>
+//     <p>
+//       <strong>Division:</strong>
+//       ${formData.division}
+//     </p>
 
-    <p>
-      <strong>Team:</strong>
-      ${formData.homeTeam}
-    </p>
+//     <p>
+//       <strong>Team:</strong>
+//       ${formData.homeTeam}
+//     </p>
 
-    <p>
-      <strong>Opponent:</strong>
-      ${formData.opponent}
-    </p>
+//     <p>
+//       <strong>Opponent:</strong>
+//       ${formData.opponent}
+//     </p>
 
-    <p>
-      <strong>Reason:</strong>
-      ${formData.reason}
-    </p>
+//     <p>
+//       <strong>Reason:</strong>
+//       ${formData.reason}
+//     </p>
 
-    <p>
-      <strong>Proposed Date:</strong>
-      ${formData.proposedDate || "No Change"}
-    </p>
+//     <p>
+//       <strong>Proposed Date:</strong>
+//       ${formData.proposedDate || "No Change"}
+//     </p>
 
-    <p>
-      <strong>Proposed Time:</strong>
-      ${formData.proposedTime || "No Change"}
-    </p>
+//     <p>
+//       <strong>Proposed Time:</strong>
+//       ${formData.proposedTime || "No Change"}
+//     </p>
 
-    <p>
-      <strong>Proposed Field:</strong>
-      ${formData.proposedField || "No Change"}
-    </p>
+//     <p>
+//       <strong>Proposed Field:</strong>
+//       ${formData.proposedField || "No Change"}
+//     </p>
 
     <p>
       <strong>Coach Status:</strong>
