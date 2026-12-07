@@ -78,7 +78,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       advanceToSubmit
     );
   
+  document
+    .getElementById("generateForm")
+    ?.addEventListener(
+      "click",
+      () => {
   
+        alert("clicked");
+  
+      }
+    );
+
     
     
   document
