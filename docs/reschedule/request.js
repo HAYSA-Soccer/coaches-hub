@@ -554,9 +554,6 @@ function updatePreview() {
 
   if (!currentGame) return;
 
-
-
-    
   const newDate =
     document.getElementById("newDate")?.value || "";
 
@@ -569,38 +566,34 @@ function updatePreview() {
   const reason =
     document.getElementById("reason")?.value || "";
 
+  const dateChanged =
+    document.getElementById("changeDate")
+      ?.checked || false;
 
+  const timeChanged =
+    document.getElementById("changeTime")
+      ?.checked || false;
+
+  const fieldChanged =
+    document.getElementById("changeField")
+      ?.checked || false;
 
   const originalHomeAway =
     currentGame.hola_is_home
       ? "HOME"
       : "AWAY";
 
-  const proposedHomeAway =
-    originalHomeAway;
-
-  
   const currentDate =
     currentGame.date
-      ? new Date(currentGame.date).toLocaleDateString()
+      ? new Date(
+          currentGame.date
+        ).toLocaleDateString()
       : "";
 
   const currentTime =
     currentGame.start_time
-      ? new Date(currentGame.start_time).toLocaleTimeString(
-          [],
-          {
-            hour: "numeric",
-            minute: "2-digit"
-          }
-        )
-      : "";
-    
-  
-  const displayTime =
-    newTime
       ? new Date(
-          `2000-01-01T${newTime}`
+          currentGame.start_time
         ).toLocaleTimeString(
             [],
             {
@@ -610,26 +603,48 @@ function updatePreview() {
           )
       : "";
 
+  const proposalDate =
+    dateChanged && newDate
+      ? new Date(
+          newDate
+        ).toLocaleDateString()
+      : "No Change";
 
-  
+  const proposalTime =
+    timeChanged && newTime
+      ? new Date(
+          `2000-01-01T${newTime}`
+        ).toLocaleTimeString(
+            [],
+            {
+              hour: "numeric",
+              minute: "2-digit"
+            }
+          )
+      : "No Change";
+
+  const proposalField =
+    fieldChanged && newField
+      ? newField
+      : "No Change";
+
   const changes = [];
 
-  if (newDate) {
+  if (dateChanged) {
     changes.push("✅ Date Changed");
   }
 
-  if (newTime) {
+  if (timeChanged) {
     changes.push("✅ Time Changed");
   }
 
-  if (
-    newField &&
-    newField !== currentGame.friendly_field_name
-  ) {
-    changes.push("✅ Field Changed");
+  if (fieldChanged) {
+    changes.push("✅ Location Changed");
   }
 
-  document.getElementById("preview").innerHTML = `
+  document.getElementById(
+    "preview"
+  ).innerHTML = `
 
     <div class="comparison-grid">
 
@@ -657,7 +672,7 @@ function updatePreview() {
         </p>
 
         <p>
-          Field:
+          Location:
           ${currentGame.friendly_field_name}
         </p>
 
@@ -665,27 +680,25 @@ function updatePreview() {
 
       <div>
 
-        <h3>PROPOSED GAME</h3>
+        <h3>PROPOSED CHANGE</h3>
 
         <p>
-          <strong>
-            ${proposedHomeAway.toUpperCase()}
-          </strong>
+          <strong>${originalHomeAway}</strong>
         </p>
 
         <p>
           Date:
-          ${newDate || "(No Date Selected)"}
+          ${proposalDate}
         </p>
 
         <p>
           Time:
-          ${displayTime || "(No Time Selected)"}
+          ${proposalTime}
         </p>
 
         <p>
-          Field:
-          ${newField || "(No Field Selected)"}
+          Location:
+          ${proposalField}
         </p>
 
       </div>
@@ -699,20 +712,22 @@ function updatePreview() {
     ${
       changes.length
         ? changes.join("<br>")
-        : "No changes entered yet."
+        : "No changes selected."
     }
 
     <hr>
 
     <p>
+
       <strong>Reason:</strong>
-      ${reason}
+
+      ${reason || "Not specified"}
+
     </p>
 
   `;
 
 }
-
 
 async function saveDraft() {
 
