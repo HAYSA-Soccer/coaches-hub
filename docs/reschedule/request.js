@@ -1683,11 +1683,11 @@ function buildSSSLForm() {
 //       ${formData.proposedField || "No Change"}
 //     </p>
 
-    <p>
-      <strong>Coach Status:</strong>
-      ${formData.coachStatus}
-    </p>
+//     <p>
+//       <strong>Coach Status:</strong>
+//       ${formData.coachStatus}
+//     </p>
 
-  `;
+//   `;
 
-}
+// }
