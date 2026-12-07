@@ -11,194 +11,269 @@
 
   <h1>Reschedule Assistant</h1>
 
-  
   <section id="workflowHeader">
-  
+
     <h2>Reschedule Workflow</h2>
-  
+
     <div id="workflowSteps">
-  
+
       <div class="workflow-step current"
            id="stepEligibility">
-  
         Eligibility
-  
       </div>
-  
+
       <div class="workflow-arrow">→</div>
-  
+
       <div class="workflow-step"
            id="stepCoachContact">
-  
         Coach Contact
-  
       </div>
-  
+
       <div class="workflow-arrow">→</div>
-  
+
       <div class="workflow-step"
            id="stepAgreement">
-  
         Agreement
-  
       </div>
-  
+
       <div class="workflow-arrow">→</div>
-  
+
       <div class="workflow-step"
            id="stepForm">
-  
         SSSL Form
-  
       </div>
-  
+
       <div class="workflow-arrow">→</div>
-  
+
       <div class="workflow-step"
            id="stepSubmit">
-  
         Submit
-  
       </div>
-  
+
     </div>
-  
+
     <div id="workflowStatus">
       Step 1 of 5
     </div>
-  
+
+    <div id="workflowMessage">
+
+      Complete the current step and
+      click Continue to move forward.
+
+    </div>
+
   </section>
 
-
-  <section id="workflowChecklist">
-
-  <h3>Workflow Checklist</h3>
-
-  <label>
-    <input type="checkbox" id="contactedHAYSA">
-    Contacted HAYSA Board
-  </label>
-
-  <label>
-    <input type="checkbox" id="coachInfoReceived">
-    Received Opposing Coach Information
-  </label>
-
-  <label>
-    <input type="checkbox" id="coachContacted">
-    Opposing Coach Contacted
-  </label>
-
-  <label>
-    <input type="checkbox" id="agreementReached">
-    Agreement Reached
-  </label>
-
-  <label>
-    <input type="checkbox" id="fieldReviewComplete">
-    Field / Schedule Review Complete
-  </label>
-
-</section>
-
-
-
-  
-
-  
   <div id="gameInfo" class="game-card">
     Loading...
   </div>
 
-  <div class="game-card">
+  <!-- STEP 1 -->
 
-    <h2>Step 1 - Current Situation</h2>
+  <div id="sectionEligibility"
+       class="game-card">
+
+    <h2>Step 1 - Eligibility</h2>
 
     <div id="guidance"></div>
 
-  </div>
-
-  <div class="game-card">
-
-    <h2>Step 2 - Confirmation</h2>
-
-    <label>
-      <input type="checkbox" id="coachContacted">
-      I have contacted the opposing coach
-    </label>
-
-    <br><br>
-
-    <label>
-      <input type="checkbox" id="agreementReached">
-      We have agreed on the new game details
-    </label>
-
-  </div>
-
-  <div class="game-card">
-
-    <h2>Step 3 - Proposed Change</h2>
-
-    <label>New Date</label>
-    <input type="date" id="newDate">
-
-    <br><br>
-
-    <label>New Time</label>
-    <input type="time" id="newTime">
-
-    <br><br>
-
-    <label>New Field</label>
-    <input type="text" id="newField">
-
-    <br><br>
-
-    <label>Will the game remain HOME?</label>
-
     <br>
 
-    <input type="radio" name="homeAway" value="home" checked>
-    Home
-
-    <input type="radio" name="homeAway" value="away">
-    Away
+    <label>
+      Reason For Reschedule
+    </label>
 
     <br><br>
-
-    <label>Reason</label>
 
     <select id="reason">
 
       <option value="">
-        Select a Reason
+        Select A Reason
       </option>
-    
-      <option>Weather</option>
-      <option>Field Issue</option>
-      <option>Coach Availability</option>
-      <option>Mutual Agreement</option>
-      <option>Other</option>
-    
+
+      <option>
+        Weather
+      </option>
+
+      <option>
+        Field Issue
+      </option>
+
+      <option>
+        Coach Availability
+      </option>
+
+      <option>
+        Mutual Agreement
+      </option>
+
+      <option>
+        Other
+      </option>
+
     </select>
+
+    <br><br>
+
+    <button
+      id="continueEligibility"
+      class="btn btn-primary">
+
+      Continue To Coach Contact
+
+    </button>
 
   </div>
 
-  <div class="game-card">
+  <!-- STEP 2 -->
 
-    <h2>Step 4 - Review</h2>
+  <div id="sectionCoachContact"
+       class="game-card"
+       style="display:none;">
+
+    <h2>Step 2 - Coach Contact</h2>
+
+    <label>
+      <input
+        type="checkbox"
+        id="contactedHAYSA">
+
+      Contacted HAYSA Board
+    </label>
+
+    <br><br>
+
+    <label>
+      <input
+        type="checkbox"
+        id="coachInfoReceived">
+
+      Received Opposing Coach Information
+    </label>
+
+    <br><br>
+
+    <label>
+      <input
+        type="checkbox"
+        id="coachContacted">
+
+      Opposing Coach Contacted
+    </label>
+
+    <br><br>
+
+    <button
+      id="continueCoachContact"
+      class="btn btn-primary">
+
+      Continue To Agreement
+
+    </button>
+
+  </div>
+
+  <!-- STEP 3 -->
+
+  <div id="sectionAgreement"
+       class="game-card"
+       style="display:none;">
+
+    <h2>Step 3 - Agreement</h2>
+
+    <label>New Date</label>
+
+    <br>
+
+    <input type="date"
+           id="newDate">
+
+    <br><br>
+
+    <label>New Time</label>
+
+    <br>
+
+    <input type="time"
+           id="newTime">
+
+    <br><br>
+
+    <label>New Field</label>
+
+    <br>
+
+    <input type="text"
+           id="newField">
+
+    <br><br>
+
+    <label>
+      <input
+        type="checkbox"
+        id="agreementReached">
+
+      Opposing Coach Agrees
+    </label>
+
+    <br><br>
+
+    <button
+      id="continueAgreement"
+      class="btn btn-primary">
+
+      Continue To SSSL Form
+
+    </button>
+
+  </div>
+
+  <!-- STEP 4 -->
+
+  <div id="sectionForm"
+       class="game-card"
+       style="display:none;">
+
+    <h2>Step 4 - SSSL Form Preview</h2>
 
     <div id="preview"></div>
 
+    <br>
+
+    <button
+      id="continueForm"
+      class="btn btn-primary">
+
+      Continue To Submission
+
+    </button>
+
   </div>
 
-  <div class="game-card">
+  <!-- STEP 5 -->
 
-    <button id="saveBtn" class="btn btn-success">
+  <div id="sectionSubmit"
+       class="game-card"
+       style="display:none;">
+
+    <h2>Step 5 - Submit</h2>
+
+    <p>
+
+      Review all information
+      before submitting to HAYSA.
+
+    </p>
+
+    <button
+      id="saveBtn"
+      class="btn btn-success">
+
       Save Draft
+
     </button>
-    
+
     <div id="saveStatus"></div>
 
   </div>
