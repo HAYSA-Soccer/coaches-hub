@@ -44,7 +44,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       advanceToCoachContact
     );
 
+  
+  document
+    .getElementById(
+      "continueCoachContact"
+    )
+    ?.addEventListener(
+      "click",
+      advanceToAgreement
+    );
 
+  
   document
   .getElementById(
     "saveCoachContact"
@@ -1007,5 +1017,65 @@ async function saveCoachContact() {
     );
 
   }
+
+}
+
+
+async function advanceToAgreement() {
+
+  await saveCoachContact();
+
+  try {
+
+    const response =
+      await fetch(
+
+        `${API_URL}?mode=save_draft`
+
+        + `&event_id=${encodeURIComponent(eventId)}`
+
+        + `&workflow_step=Agreement`
+
+      );
+
+    const result =
+      await response.json();
+
+    if (!result.success) {
+
+      alert(
+        "Unable to advance workflow."
+      );
+
+      return;
+
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
+    alert(
+      "Error advancing workflow."
+    );
+
+    return;
+
+  }
+
+  currentStage =
+    "agreement";
+
+  renderWorkflow();
+
+  document.getElementById(
+    "sectionCoachContact"
+  ).style.display =
+    "none";
+
+  document.getElementById(
+    "sectionAgreement"
+  ).style.display =
+    "block";
 
 }
