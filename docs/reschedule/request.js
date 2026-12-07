@@ -1414,3 +1414,22 @@ function updateProposalFields() {
   }
 
 }
+
+function backToCoachContact() {
+
+  currentStage =
+    "coach_contact";
+
+  renderWorkflow();
+
+  document.getElementById(
+    "sectionAgreement"
+  ).style.display =
+    "none";
+
+  document.getElementById(
+    "sectionCoachContact"
+  ).style.display =
+    "block";
+
+}
