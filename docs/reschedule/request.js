@@ -453,3 +453,60 @@ async function saveDraft() {
   }
 
 }
+
+
+function updateWorkflowProgress() {
+
+  const checks = [
+
+    document.getElementById(
+      "contactedHAYSA"
+    )?.checked,
+
+    document.getElementById(
+      "coachInfoReceived"
+    )?.checked,
+
+    document.getElementById(
+      "coachContacted"
+    )?.checked,
+
+    document.getElementById(
+      "agreementReached"
+    )?.checked,
+
+    document.getElementById(
+      "fieldReviewComplete"
+    )?.checked
+
+  ];
+
+  const completed =
+    checks.filter(Boolean).length;
+
+  const percent =
+    Math.round(
+      (completed / checks.length) * 100
+    );
+
+  const bar =
+    document.getElementById(
+      "progressBar"
+    );
+
+  const text =
+    document.getElementById(
+      "progressText"
+    );
+
+  if (bar) {
+    bar.style.width =
+      `${percent}%`;
+  }
+
+  if (text) {
+    text.textContent =
+      `${percent}% Complete`;
+  }
+
+}
