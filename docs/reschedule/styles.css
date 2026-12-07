@@ -225,3 +225,18 @@ h1 {
 
 }
 
+.workflow-summary {
+
+  margin-top: 15px;
+
+  padding: 12px;
+
+  background: #f8f9fa;
+
+  border-radius: 8px;
+
+  border-left: 4px solid #1f4e79;
+
+  font-size: 0.95rem;
+
+}
