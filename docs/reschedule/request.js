@@ -555,19 +555,7 @@ function updatePreview() {
   if (!currentGame) return;
 
 
-  const displayTime =
-    newTime
-      ? new Date(
-          `2000-01-01T${newTime}`
-        ).toLocaleTimeString(
-            [],
-            {
-              hour: "numeric",
-              minute: "2-digit"
-            }
-          )
-      : "";
-  
+
     
   const newDate =
     document.getElementById("newDate")?.value || "";
@@ -581,14 +569,17 @@ function updatePreview() {
   const reason =
     document.getElementById("reason")?.value || "";
 
-  const proposedHomeAway =
-    originalHomeAway;
+
 
   const originalHomeAway =
     currentGame.hola_is_home
       ? "HOME"
       : "AWAY";
 
+  const proposedHomeAway =
+    originalHomeAway;
+
+  
   const currentDate =
     currentGame.date
       ? new Date(currentGame.date).toLocaleDateString()
@@ -604,7 +595,23 @@ function updatePreview() {
           }
         )
       : "";
+    
+  
+  const displayTime =
+    newTime
+      ? new Date(
+          `2000-01-01T${newTime}`
+        ).toLocaleTimeString(
+            [],
+            {
+              hour: "numeric",
+              minute: "2-digit"
+            }
+          )
+      : "";
 
+
+  
   const changes = [];
 
   if (newDate) {
