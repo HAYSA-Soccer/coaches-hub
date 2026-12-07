@@ -1635,6 +1635,16 @@ function buildSSSLForm() {
 
 function generateSSSLForm() {
 
+  const homeTeam =
+    currentGame.hola_is_home
+      ? currentGame.haysa_team
+      : currentGame.opponent_town;
+
+  const awayTeam =
+    currentGame.hola_is_home
+      ? currentGame.opponent_town
+      : currentGame.haysa_team;
+
   const formData =
     buildSSSLForm();
 
@@ -1642,47 +1652,148 @@ function generateSSSLForm() {
     "generatedForm"
   ).innerHTML = `
 
-    <h3>SSSL Reschedule Request</h3>
+    <div class="sssl-form">
 
-    <p>
-      <strong>Division:</strong>
-      ${formData.division}
-    </p>
+      <h3>
+        SSSL RESCHEDULE OF GAME FORM
+      </h3>
 
-    <p>
-      <strong>Team:</strong>
-      ${formData.homeTeam}
-    </p>
+      <hr>
 
-    <p>
-      <strong>Opponent:</strong>
-      ${formData.opponent}
-    </p>
+      <p>
+        <strong>
+          Age / Gender / Division:
+        </strong>
+        ${formData.division}
+      </p>
 
-    <p>
-      <strong>Reason:</strong>
-      ${formData.reason}
-    </p>
+      <p>
+        <strong>
+          Home Team:
+        </strong>
+        ${homeTeam}
+      </p>
 
-    <p>
-      <strong>Proposed Date:</strong>
-      ${formData.proposedDate || "No Change"}
-    </p>
+      <p>
+        <strong>
+          Away Team:
+        </strong>
+        ${awayTeam}
+      </p>
 
-    <p>
-      <strong>Proposed Time:</strong>
-      ${formData.proposedTime || "No Change"}
-    </p>
+      <p>
+        <strong>
+          Current Game Date:
+        </strong>
+        ${new Date(
+            currentGame.date
+          ).toLocaleDateString()}
+      </p>
 
-    <p>
-      <strong>Proposed Field:</strong>
-      ${formData.proposedField || "No Change"}
-    </p>
+      <p>
+        <strong>
+          Current Game Time:
+        </strong>
+        ${new Date(
+            currentGame.start_time
+          ).toLocaleTimeString(
+            [],
+            {
+              hour: "numeric",
+              minute: "2-digit"
+            }
+          )}
+      </p>
 
-    <p>
-      <strong>Coach Status:</strong>
-      ${formData.coachStatus}
-    </p>
+      <p>
+        <strong>
+          Current Game Location:
+        </strong>
+        ${currentGame.friendly_field_name}
+      </p>
+
+      <p>
+        <strong>
+          Game Number:
+        </strong>
+        ${eventId}
+      </p>
+
+      <hr>
+
+      <p>
+        <strong>
+          New Game Date:
+        </strong>
+        ${formData.proposedDate}
+      </p>
+
+      <p>
+        <strong>
+          New Game Time:
+        </strong>
+        ${formData.proposedTime}
+      </p>
+
+      <p>
+        <strong>
+          New Game Location:
+        </strong>
+        ${formData.proposedField}
+      </p>
+
+      <hr>
+
+      <p>
+        <strong>
+          Name of Opposing Coach:
+        </strong>
+        ${document.getElementById(
+          "opposingCoachName"
+        )?.value || ""}
+      </p>
+
+      <p>
+        <strong>
+          Coach Status:
+        </strong>
+        ${formData.coachStatus}
+      </p>
+
+      <p>
+        <strong>
+          Opposing Coach Agreement:
+        </strong>
+        ${
+          document.getElementById(
+            "agreementReached"
+          )?.checked
+            ? "YES"
+            : "NO"
+        }
+      </p>
+
+      <br><br>
+
+      <p>
+
+        I certify that the opposing
+        coach has agreed to the above
+        reschedule subject to league
+        approval.
+
+      </p>
+
+      <br>
+
+      <p>
+
+        Signature:
+        __________________________
+
+      </p>
+
+    </div>
 
   `;
 
