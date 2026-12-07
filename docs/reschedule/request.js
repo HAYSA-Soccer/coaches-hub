@@ -207,14 +207,22 @@ function renderWorkflowSummary() {
 
   if (agreement) {
 
-    agreement.textContent =
-
-      currentRequest.agreement_confirmed
-
-        ? "Completed"
-
-        : "Pending";
-
+    if (
+      currentRequest.new_date &&
+      currentRequest.new_time
+    ) {
+  
+      agreement.textContent =
+        `${currentRequest.new_date} @ ${currentRequest.new_time}`;
+  
+    }
+    else {
+  
+      agreement.textContent =
+        "Pending";
+  
+    }
+  
   }
 
 }
@@ -331,30 +339,91 @@ function renderGame() {
     currentGame.hola_is_home === true ||
     currentGame.hola_is_home === "TRUE";
 
+
+  const currentDate =
+    currentGame.date
+      ? new Date(
+          currentGame.date
+        ).toLocaleDateString()
+      : "";
+  
+  const currentTime =
+    currentGame.start_time
+      ? new Date(
+          currentGame.start_time
+        ).toLocaleTimeString(
+            [],
+            {
+              hour: "numeric",
+              minute: "2-digit"
+            }
+          )
+      : "";
+  
+    
+
   document.getElementById("gameInfo").innerHTML = `
 
     <h2>${currentGame.haysa_team}</h2>
-
-    <p>
-      <strong>Opponent:</strong>
-      ${currentGame.opponent_town}
-    </p>
-
-    <p>
-      <strong>Current Field:</strong>
-      ${currentGame.friendly_field_name}
-    </p>
-
-    <p>
-      <strong>Division:</strong>
-      ${currentGame.division}
-    </p>
-
-    <p>
-      <strong>${isHome ? "HOME GAME" : "AWAY GAME"}</strong>
-    </p>
-
+  
+    <h3>Current Game</h3>
+  
+    <p><strong>Opponent:</strong>
+    ${currentGame.opponent_town}</p>
+  
+    <p><strong>Date:</strong>
+    ${currentDate}</p>
+  
+    <p><strong>Time:</strong>
+    ${currentTime}</p>
+  
+    <p><strong>Field:</strong>
+    ${currentGame.friendly_field_name}</p>
+  
+    <p><strong>Division:</strong>
+    ${currentGame.division}</p>
+  
+    <hr>
+  
+    ${
+      currentRequest &&
+      (
+        currentRequest.new_date ||
+        currentRequest.new_time ||
+        currentRequest.new_field
+      )
+  
+        ? `
+  
+        <h3>Proposed Change</h3>
+  
+        <p>
+        <strong>Date:</strong>
+        ${currentRequest.new_date || "(not set)"}
+        </p>
+  
+        <p>
+        <strong>Time:</strong>
+        ${currentRequest.new_time || "(not set)"}
+        </p>
+  
+        <p>
+        <strong>Field:</strong>
+        ${currentRequest.new_field || "(not set)"}
+        </p>
+  
+        <p>
+        <strong>Status:</strong>
+        ${currentRequest.coach_contact_status || "Pending"}
+        </p>
+  
+        `
+        : ""
+  
+    }
+  
   `;
+
 
   document.getElementById("guidance").innerHTML =
 
@@ -581,6 +650,8 @@ function updatePreview() {
   `;
 
 }
+
+
 async function saveDraft() {
 
   try {
