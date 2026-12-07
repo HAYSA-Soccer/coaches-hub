@@ -645,36 +645,6 @@ async function saveDraft() {
 
 }
 
-  const completed =
-    checks.filter(Boolean).length;
-
-  const percent =
-    Math.round(
-      (completed / checks.length) * 100
-    );
-
-  const bar =
-    document.getElementById(
-      "progressBar"
-    );
-
-  const text =
-    document.getElementById(
-      "progressText"
-    );
-
-  if (bar) {
-    bar.style.width =
-      `${percent}%`;
-  }
-
-  if (text) {
-    text.textContent =
-      `${percent}% Complete`;
-  }
-
-}
-
 
 function updateEligibilityStatus() {
 
