@@ -19,79 +19,80 @@
 
       <div class="workflow-step current"
            id="stepEligibility">
-        Eligibility
+
+        <div class="workflow-title">
+          Eligibility
+        </div>
+
+        <div class="workflow-detail"
+             id="eligibilitySummary">
+          Pending
+        </div>
+
       </div>
 
       <div class="workflow-arrow">→</div>
 
       <div class="workflow-step"
            id="stepCoachContact">
-      
+
         <div class="workflow-title">
           Coach Contact
         </div>
-      
+
         <div class="workflow-detail"
              id="coachContactSummary">
-      
           Pending
-      
         </div>
-      
+
       </div>
 
       <div class="workflow-arrow">→</div>
 
       <div class="workflow-step"
            id="stepAgreement">
-      
+
         <div class="workflow-title">
           Agreement
         </div>
-      
+
         <div class="workflow-detail"
              id="agreementSummary">
-      
           Pending
-      
         </div>
-      
+
       </div>
 
       <div class="workflow-arrow">→</div>
 
       <div class="workflow-step"
            id="stepForm">
-      
+
         <div class="workflow-title">
           SSSL Form
         </div>
-      
+
         <div class="workflow-detail"
              id="formSummary">
-      
           Pending
-      
         </div>
-      
+
       </div>
 
       <div class="workflow-arrow">→</div>
 
       <div class="workflow-step"
            id="stepSubmit">
-      
+
         <div class="workflow-title">
           Submit
         </div>
-      
+
         <div class="workflow-detail"
              id="submitSummary">
-      
           Pending
-      
         </div>
-      
+
       </div>
 
     </div>
@@ -101,16 +102,16 @@
     </div>
 
     <div id="workflowMessage">
-
-      Complete the current step and
-      click Continue to move forward.
-
+      Complete the current step and click Continue to move forward.
     </div>
 
   </section>
 
-  <div id="gameInfo" class="game-card">
+  <div id="gameInfo"
+       class="game-card">
+
     Loading...
+
   </div>
 
   <!-- STEP 1 -->
@@ -160,6 +161,14 @@
 
     <br><br>
 
+    <div id="eligibilityResult">
+
+      Select a reason to continue.
+
+    </div>
+
+    <br><br>
+
     <button
       id="continueEligibility"
       class="btn btn-primary">
@@ -176,98 +185,131 @@
        class="game-card"
        style="display:none;">
 
-    <h2>Step 2 - Coach Contact</h2>
+    <h2>
+      Step 2 - Opposing Coach Coordination
+    </h2>
 
     <p>
-    
-    The goal of this step is to establish
-    communication with the opposing coach.
-    
-    If contact information is needed,
-    contact the HAYSA Registrar or President.
-    
+
+      Establish communication with the
+      opposing coach and begin identifying
+      alternate scheduling options.
+
     </p>
-    
+
     <label>
       Opposing Coach Name
     </label>
-    
+
+    <br>
+
     <input
       type="text"
       id="opposingCoachName">
-    
+
     <br><br>
-    
+
     <label>
       Initial Outreach Date
     </label>
-    
+
+    <br>
+
     <input
       type="date"
       id="initialOutreachDate">
-    
+
     <br><br>
-    
+
     <label>
-      Coach Contact Status
+      Current Status
     </label>
-    
+
+    <br>
+
     <select
       id="coachContactStatus">
-    
+
       <option value="">
         Select Status
       </option>
-    
-      <option>
-        Initial Contact Made
-      </option>
-    
+
       <option>
         Awaiting Response
       </option>
-    
+
       <option>
         Response Received
       </option>
-    
+
       <option>
         Discussions Ongoing
       </option>
-    
+
       <option>
         Agreement Reached
       </option>
-    
+
     </select>
-    
+
     <div
       id="responseDateContainer"
       style="display:none;">
-    
-      <br>
-    
+
+      <br><br>
+
       <label>
         Response Received Date
       </label>
-    
+
+      <br>
+
       <input
         type="date"
         id="responseReceivedDate">
-    
+
     </div>
-    
+
     <br><br>
-    
+
+    <label>
+      Coordination Notes
+    </label>
+
+    <br>
+
+    <textarea
+      id="coachNotes"
+      rows="4"
+      style="width:100%;"></textarea>
+
+    <br><br>
+
+    <button
+      id="backToEligibility"
+      class="btn">
+
+      Back
+
+    </button>
+
+    <button
+      id="saveCoachContact"
+      class="btn">
+
+      Save Progress
+
+    </button>
+
     <button
       id="continueCoachContact"
       class="btn btn-primary">
-    
+
       Continue To Agreement
-    
+
     </button>
 
-    <br><br>
+  </div>
 
   <!-- STEP 3 -->
 
@@ -277,39 +319,57 @@
 
     <h2>Step 3 - Agreement</h2>
 
-    <label>New Date</label>
+    <p>
+
+      Once both coaches have discussed options,
+      enter the agreed upon game details.
+
+    </p>
+
+    <label>
+      New Date
+    </label>
 
     <br>
 
-    <input type="date"
-           id="newDate">
-
-    <br><br>
-
-    <label>New Time</label>
-
-    <br>
-
-    <input type="time"
-           id="newTime">
-
-    <br><br>
-
-    <label>New Field</label>
-
-    <br>
-
-    <input type="text"
-           id="newField">
+    <input
+      type="date"
+      id="newDate">
 
     <br><br>
 
     <label>
+      New Time
+    </label>
+
+    <br>
+
+    <input
+      type="time"
+      id="newTime">
+
+    <br><br>
+
+    <label>
+      New Field
+    </label>
+
+    <br>
+
+    <input
+      type="text"
+      id="newField">
+
+    <br><br>
+
+    <label>
+
       <input
         type="checkbox"
         id="agreementReached">
 
-      Opposing Coach Agrees
+      Opposing Coach Agrees To These Details
+
     </label>
 
     <br><br>
@@ -330,7 +390,9 @@
        class="game-card"
        style="display:none;">
 
-    <h2>Step 4 - SSSL Form Preview</h2>
+    <h2>
+      Step 4 - SSSL Form Preview
+    </h2>
 
     <div id="preview"></div>
 
@@ -352,12 +414,13 @@
        class="game-card"
        style="display:none;">
 
-    <h2>Step 5 - Submit</h2>
+    <h2>
+      Step 5 - Submit
+    </h2>
 
     <p>
 
-      Review all information
-      before submitting to HAYSA.
+      Review all information before submitting.
 
     </p>
 
