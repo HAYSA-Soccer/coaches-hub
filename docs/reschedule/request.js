@@ -168,25 +168,31 @@ function renderWorkflowSummary() {
   }
 
   if (coach) {
-
+  
     if (
-      currentRequest.opposing_coach_name
+      currentRequest.coach_contact_status
     ) {
-
+  
       coach.textContent =
-
-        currentRequest.coach_contact_status ||
-
+        currentRequest.coach_contact_status;
+  
+    }
+    else if (
+      currentStage ===
+      "coach_contact"
+    ) {
+  
+      coach.textContent =
         "In Progress";
-
+  
     }
     else {
-
+  
       coach.textContent =
         "Not Started";
-
+  
     }
-
+  
   }
 
   if (agreement) {
