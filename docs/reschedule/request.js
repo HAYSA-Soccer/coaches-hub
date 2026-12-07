@@ -34,6 +34,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   renderWorkflow();
 
+  document
+    .getElementById(
+      "continueEligibility"
+    )
+    ?.addEventListener(
+      "click",
+      advanceToCoachContact
+    );
+  
+    
+
   document.addEventListener(
     "input",
     () => {
@@ -619,5 +630,108 @@ function updateWorkflowProgress() {
     text.textContent =
       `${percent}% Complete`;
   }
+
+}
+
+
+function updateEligibilityStatus() {
+
+  const reason =
+    document.getElementById(
+      "reason"
+    )?.value || "";
+
+  const result =
+    document.getElementById(
+      "eligibilityResult"
+    );
+
+  if (!result) return;
+
+  switch (reason) {
+
+    case "Weather":
+
+      result.innerHTML =
+        "✅ Weather related requests are generally accepted.";
+
+      break;
+
+    case "Field Issue":
+
+      result.innerHTML =
+        "✅ Field-related requests typically qualify for review.";
+
+      break;
+
+    case "Mutual Agreement":
+
+      result.innerHTML =
+        "✅ Mutual agreement may qualify if both coaches approve.";
+
+      break;
+
+    case "Coach Availability":
+
+      result.innerHTML =
+        "⚠ Coach availability may require additional review.";
+
+      break;
+
+    case "Other":
+
+      result.innerHTML =
+        "⚠ Additional review may be required.";
+
+      break;
+
+    default:
+
+      result.innerHTML =
+        "Select a reason to continue.";
+
+  }
+
+}
+
+
+function advanceToCoachContact() {
+
+  const reason =
+    document.getElementById("reason")?.value;
+
+  if (!reason) {
+
+    alert(
+      "Please select a reason before continuing."
+    );
+
+    return;
+
+  }
+
+  document
+    .getElementById("stepEligibility")
+    ?.classList.remove("current");
+
+  document
+    .getElementById("stepEligibility")
+    ?.classList.add("complete");
+
+  document
+    .getElementById("stepCoachContact")
+    ?.classList.add("current");
+
+  document.getElementById(
+    "workflowStatus"
+  ).textContent = "Step 2 of 5";
+
+  document.getElementById(
+    "sectionEligibility"
+  ).style.display = "none";
+
+  document.getElementById(
+    "sectionCoachContact"
+  ).style.display = "block";
 
 }
