@@ -12,6 +12,10 @@ let allGames = [];
 
 let activeTeamFilter = "ALL";
 
+let showDrafts = true;
+
+let showReady = true;
+
 
 
 searchBtn.addEventListener("click", searchGames);
@@ -45,6 +49,18 @@ async function searchGames() {
     console.log(data);
 
     allGames = data.results || [];
+
+    allGames.sort((a, b) => {
+    
+      if (a.request_exists && !b.request_exists)
+        return -1;
+    
+      if (!a.request_exists && b.request_exists)
+        return 1;
+    
+      return 0;
+    
+    });
     
     buildFilters(allGames);
     
@@ -231,6 +247,16 @@ function buildFilters(games) {
       games.map(g => g.haysa_team)
     )];
 
+  const draftCount =
+    games.filter(
+      g => g.request_exists
+    ).length;
+
+  const readyCount =
+    games.filter(
+      g => !g.request_exists
+    ).length;
+
   filterBar.innerHTML = "";
 
   filterBar.style.display = "flex";
@@ -252,15 +278,28 @@ function buildFilters(games) {
         g => g.haysa_team === team
       ).length;
 
-    const chip =
+    filterBar.appendChild(
       createFilterChip(
         `${team} (${count})`,
         team
-      );
-
-    filterBar.appendChild(chip);
+      )
+    );
 
   });
+
+  filterBar.appendChild(
+    createStatusChip(
+      `Drafts (${draftCount})`,
+      "draft"
+    )
+  );
+
+  filterBar.appendChild(
+    createStatusChip(
+      `Ready (${readyCount})`,
+      "ready"
+    )
+  );
 
 }
 
@@ -303,6 +342,56 @@ function createFilterChip(
 
 }
 
+function createStatusChip(
+  label,
+  status
+) {
+
+  const btn =
+    document.createElement("button");
+
+  btn.className =
+    "filter-chip active";
+
+  btn.textContent =
+    label;
+
+  btn.addEventListener(
+    "click",
+    () => {
+
+      btn.classList.toggle("active");
+
+      if (status === "draft") {
+
+        showDrafts =
+          btn.classList.contains(
+            "active"
+          );
+
+      }
+
+      if (status === "ready") {
+
+        showReady =
+          btn.classList.contains(
+            "active"
+          );
+
+      }
+
+      applyFilters();
+
+    }
+  );
+
+  return btn;
+
+}
+
+
+
+
 function applyFilters() {
 
   let filtered =
@@ -320,6 +409,26 @@ function applyFilters() {
       );
 
   }
+
+  filtered = filtered.filter(game => {
+
+    if (
+      game.request_exists &&
+      !showDrafts
+    ) {
+      return false;
+    }
+
+    if (
+      !game.request_exists &&
+      !showReady
+    ) {
+      return false;
+    }
+
+    return true;
+
+  });
 
   renderResults(filtered);
 
