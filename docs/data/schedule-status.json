@@ -1,10 +1,10 @@
 {
-  "lastSync": "Dec 11, 2026 12:39 AM",
-  "status": "Healthy",
+  "lastSync": "Dec 11, 2026 08:34 AM",
+  "status": "Attention Required",
   "ssslGames": 88,
-  "tsGames": 86,
-  "coverage": 100.0,
-  "create": 0,
+  "tsGames": 85,
+  "coverage": 0.0,
+  "create": 1,
   "update": 0,
   "review": 0,
   "teams": [
@@ -38,7 +38,7 @@
     },
     {
       "name": "5/6 Girls Travel (Casavant)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "7/8 Boys Travel (Collins)",
@@ -53,5 +53,23 @@
       "status": "good"
     }
   ],
-  "issues": []
+  "issues": [
+    {
+      "status": "CREATE",
+      "team": "5/6 Girls Travel (Casavant)",
+      "opponent": "Raynham",
+      "sssl_date": "9/11/2026",
+      "sssl_time": "7:15 PM",
+      "sssl_field": "RAY-11",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    }
+  ]
 }
