@@ -1,28 +1,28 @@
 {
-  "lastSync": "Dec 12, 2026 12:37 AM",
+  "lastSync": "Dec 12, 2026 08:35 AM",
   "status": "Attention Required",
   "ssslGames": 88,
-  "tsGames": 85,
+  "tsGames": 77,
   "coverage": 0.0,
-  "create": 1,
+  "create": 9,
   "update": 0,
   "review": 0,
   "teams": [
     {
       "name": "3/4 Boys Travel (Ball)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "3/4 Boys Travel (Osward)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "3/4 Girls Travel (Casavant)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "3/4 Girls Travel (Lamb-Williams)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "5/6 Boys Travel (Ayers)",
@@ -30,11 +30,11 @@
     },
     {
       "name": "5/6 Boys Travel (Walsh)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "5/6 Girls Travel (Baird-Miller)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "5/6 Girls Travel (Casavant)",
@@ -42,7 +42,7 @@
     },
     {
       "name": "7/8 Boys Travel (Collins)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "7/8 Boys Travel (Mills)",
@@ -50,10 +50,112 @@
     },
     {
       "name": "7/8 Girls Travel (Caldwell)",
-      "status": "good"
+      "status": "warning"
     }
   ],
   "issues": [
+    {
+      "status": "CREATE",
+      "team": "3/4 Boys Travel (Ball)",
+      "opponent": "Sharon",
+      "sssl_date": "9/12/2026",
+      "sssl_time": "12:30 PM",
+      "sssl_field": "H-SJ3",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
+      "team": "3/4 Boys Travel (Osward)",
+      "opponent": "Raynham",
+      "sssl_date": "9/12/2026",
+      "sssl_time": "1:45 PM",
+      "sssl_field": "RAY-M1",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
+      "team": "3/4 Girls Travel (Casavant)",
+      "opponent": "Raynham",
+      "sssl_date": "9/12/2026",
+      "sssl_time": "5:30 PM",
+      "sssl_field": "RAY-M1",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
+      "team": "3/4 Girls Travel (Lamb-Williams)",
+      "opponent": "Stoughton",
+      "sssl_date": "9/12/2026",
+      "sssl_time": "11:15 AM",
+      "sssl_field": "STO-K3",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
+      "team": "5/6 Boys Travel (Walsh)",
+      "opponent": "Raynham",
+      "sssl_date": "9/12/2026",
+      "sssl_time": "12:30 PM",
+      "sssl_field": "RAY-11",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
+      "team": "5/6 Girls Travel (Baird-Miller)",
+      "opponent": "Raynham",
+      "sssl_date": "9/12/2026",
+      "sssl_time": "3:30 PM",
+      "sssl_field": "H-HST",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
     {
       "status": "CREATE",
       "team": "5/6 Girls Travel (Casavant)",
@@ -61,6 +163,40 @@
       "sssl_date": "9/11/2026",
       "sssl_time": "7:15 PM",
       "sssl_field": "RAY-11",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
+      "team": "7/8 Boys Travel (Collins)",
+      "opponent": "Sharon",
+      "sssl_date": "9/12/2026",
+      "sssl_time": "5:00 PM",
+      "sssl_field": "H-HST",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
+      "team": "7/8 Girls Travel (Caldwell)",
+      "opponent": "Stoughton",
+      "sssl_date": "9/12/2026",
+      "sssl_time": "2:00 PM",
+      "sssl_field": "STO-HS",
       "raw_matchup": "",
       "ts_team": "",
       "ts_opponent": "",
