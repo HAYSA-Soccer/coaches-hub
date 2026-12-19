@@ -1,10 +1,10 @@
 {
-  "lastSync": "Dec 18, 2026 10:46 PM",
+  "lastSync": "Dec 19, 2026 12:49 AM",
   "status": "Attention Required",
   "ssslGames": 88,
-  "tsGames": 72,
+  "tsGames": 69,
   "coverage": 0.0,
-  "create": 14,
+  "create": 17,
   "update": 0,
   "review": 0,
   "teams": [
@@ -26,7 +26,7 @@
     },
     {
       "name": "5/6 Boys Travel (Ayers)",
-      "status": "good"
+      "status": "warning"
     },
     {
       "name": "5/6 Boys Travel (Walsh)",
@@ -175,6 +175,23 @@
     },
     {
       "status": "CREATE",
+      "team": "5/6 Boys Travel (Ayers)",
+      "opponent": "Raynham",
+      "sssl_date": "9/19/2026",
+      "sssl_time": "5:00 PM",
+      "sssl_field": "H-HST",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
       "team": "5/6 Boys Travel (Walsh)",
       "opponent": "Raynham",
       "sssl_date": "9/12/2026",
@@ -209,11 +226,45 @@
     },
     {
       "status": "CREATE",
+      "team": "5/6 Girls Travel (Baird-Miller)",
+      "opponent": "Quincy",
+      "sssl_date": "9/19/2026",
+      "sssl_time": "6:30 PM",
+      "sssl_field": "H-HST",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
       "team": "5/6 Girls Travel (Casavant)",
       "opponent": "Raynham",
       "sssl_date": "9/11/2026",
       "sssl_time": "7:15 PM",
       "sssl_field": "RAY-11",
+      "raw_matchup": "",
+      "ts_team": "",
+      "ts_opponent": "",
+      "ts_date": "",
+      "ts_time": "",
+      "ts_field": "",
+      "ts_field_display": "",
+      "action_required": "Create TeamSideline game",
+      "event_id": ""
+    },
+    {
+      "status": "CREATE",
+      "team": "5/6 Girls Travel (Casavant)",
+      "opponent": "Weymouth",
+      "sssl_date": "9/19/2026",
+      "sssl_time": "7:30 PM",
+      "sssl_field": "H-HST",
       "raw_matchup": "",
       "ts_team": "",
       "ts_opponent": "",
