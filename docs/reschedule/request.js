@@ -1727,33 +1727,54 @@ async function saveAgreement() {
 }
 
 
+/****************************************************
+ * ADVANCE TO SSSL FORM
+ *
+ * Saves the proposal before moving to Step 4.
+ ****************************************************/
+
 async function advanceToForm() {
 
-  await saveAgreement();
+  // Save the proposed game changes first.
 
-  currentStage =
-    "form";
+  const agreementSaved =
+    await saveAgreement();
 
-  renderWorkflow();
+  if (!agreementSaved) {
 
-  document.getElementById(
-    "sectionAgreement"
-  ).style.display =
-    "none";
+    alert(
+      "Your proposed changes could not be saved. " +
+      "Please try again."
+    );
 
-  document.getElementById(
-    "sectionForm"
-  ).style.display =
-    "block";
+    return;
+
+  }
+
+  // Save Step 4 as the current workflow position.
+
+  const stageSaved =
+    await saveWorkflowStage("form");
+
+  if (!stageSaved) {
+
+    alert(
+      "Unable to save your workflow progress. " +
+      "Please try again."
+    );
+
+    return;
+
+  }
+
+  // Display Step 4.
+
+  showWorkflowStage("form");
 
 }
 
 
-// function generateSSSLForm() {
 
-//   alert("Button works!");
-
-// }
 
 function buildSSSLForm() {
 
