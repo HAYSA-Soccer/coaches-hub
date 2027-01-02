@@ -2208,9 +2208,6 @@ function generateSSSLForm() {
   if (!opposingPhone)
     missing.push("Opposing coach telephone");
 
-  if (!agreement)
-    missing.push("Opposing coach agreement");
-
   if (!certification)
     missing.push("Coach certification");
 
