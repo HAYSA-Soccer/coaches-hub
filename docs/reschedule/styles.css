@@ -680,3 +680,123 @@ body {
   }
 
 }
+
+
+/* ==========================================
+   OFFICIAL SSSL FORM
+   ========================================== */
+
+.sssl-official-form {
+  background: white;
+  color: #111;
+  border: 1px solid #999;
+  padding: 35px;
+  margin-top: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.55;
+}
+
+.sssl-official-form h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 30px;
+  color: #111;
+}
+
+.sssl-instructions {
+  margin-bottom: 25px;
+}
+
+.sssl-instructions p {
+  margin-bottom: 12px;
+}
+
+.sssl-warning {
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.sssl-paper-fields {
+  border: 1px solid #555;
+  padding: 20px;
+}
+
+.sssl-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.sssl-row:last-child {
+  border-bottom: none;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.sssl-row strong {
+  margin-left: 6px;
+}
+
+.sssl-changed {
+  background: #fff2a8;
+  padding: 4px 7px;
+  border-radius: 4px;
+}
+
+.sssl-certification {
+  font-weight: bold;
+  margin: 35px 0;
+}
+
+.sssl-footer {
+  border: 1px solid #555;
+  border-top: none;
+  padding: 20px;
+}
+
+.form-validation-message {
+  color: #a12626;
+  margin-top: 15px;
+}
+
+@media print {
+
+  body {
+    background: white !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #generatedForm,
+  #generatedForm * {
+    visibility: visible;
+  }
+
+  #generatedForm {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+  }
+
+  .sssl-official-form {
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .sssl-changed {
+    background: #fff2a8 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+}
