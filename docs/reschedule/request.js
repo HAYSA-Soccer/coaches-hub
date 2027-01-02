@@ -1396,8 +1396,45 @@ if (newDate && request.new_date) {
 
 if (newTime && request.new_time) {
 
+  const rawTime =
+    String(request.new_time).trim();
+
+  let formattedTime = "";
+
+  // Handle a simple time such as 17:00.
+
+  if (/^\d{1,2}:\d{2}/.test(rawTime)) {
+
+    const match =
+      rawTime.match(/^(\d{1,2}):(\d{2})/);
+
+    formattedTime =
+      match[1].padStart(2, "0") +
+      ":" +
+      match[2];
+
+  }
+
+  // Handle a serialized date/time value.
+
+  else if (rawTime.includes("T")) {
+
+    const date =
+      new Date(rawTime);
+
+    if (!isNaN(date.getTime())) {
+
+      formattedTime =
+        String(date.getHours()).padStart(2, "0") +
+        ":" +
+        String(date.getMinutes()).padStart(2, "0");
+
+    }
+
+  }
+
   newTime.value =
-    String(request.new_time).match(/^\d{1,2}:\d{2}/)?.[0] || "";
+    formattedTime;
 
 }
 
