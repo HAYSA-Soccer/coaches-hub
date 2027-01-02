@@ -36,7 +36,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   await loadGame();
   await loadRequest();
-  updateProposalFields();
   renderWorkflow();
 
   document
@@ -1327,6 +1326,98 @@ async function loadRequest() {
         "block";
 
     }
+
+
+    /****************************************************
+ * RESTORE SAVED PROPOSED GAME CHANGES
+ ****************************************************/
+
+const changeDate =
+  document.getElementById("changeDate");
+
+const changeTime =
+  document.getElementById("changeTime");
+
+const changeField =
+  document.getElementById("changeField");
+
+const newDate =
+  document.getElementById("newDate");
+
+const newTime =
+  document.getElementById("newTime");
+
+const newField =
+  document.getElementById("newField");
+
+const agreementReached =
+  document.getElementById("agreementReached");
+
+// Convert saved spreadsheet values to booleans.
+
+function savedBoolean(value) {
+
+  return value === true ||
+    String(value).toLowerCase() === "true";
+
+}
+
+// Restore change-selection checkboxes.
+
+if (changeDate) {
+  changeDate.checked =
+    savedBoolean(request.change_date);
+}
+
+if (changeTime) {
+  changeTime.checked =
+    savedBoolean(request.change_time);
+}
+
+if (changeField) {
+  changeField.checked =
+    savedBoolean(request.change_location);
+}
+
+// Enable the appropriate proposal fields.
+
+updateProposalFields();
+
+// Restore the proposed date.
+
+if (newDate && request.new_date) {
+
+  newDate.value =
+    String(request.new_date).split("T")[0];
+
+}
+
+// Restore the proposed time.
+
+if (newTime && request.new_time) {
+
+  newTime.value =
+    String(request.new_time).match(/^\d{1,2}:\d{2}/)?.[0] || "";
+
+}
+
+// Restore the proposed field.
+
+if (newField && request.new_field) {
+
+  newField.value =
+    request.new_field;
+
+}
+
+// Restore agreement confirmation.
+
+if (agreementReached) {
+
+  agreementReached.checked =
+    savedBoolean(request.agreement_confirmed);
+
+}
 
     // Restore workflow stage
 
