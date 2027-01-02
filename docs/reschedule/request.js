@@ -733,15 +733,9 @@ function renderGame() {
             document.getElementById("changeDate")?.checked
               ? (
                   document.getElementById("newDate")?.value
-                    ? (() => {
-                        const dateValue =
-                          document.getElementById("newDate").value;
-        
-                        const [year, month, day] =
-                          dateValue.split("-");
-        
-                        return `${month}/${day}/${year}`;
-                      })()
+                    ? formatGameDate(
+                        document.getElementById("newDate").value
+                      )
                     : "Not Entered"
                 )
               : "No Change"
