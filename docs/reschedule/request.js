@@ -160,6 +160,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       "click",
       backToCoachContact
     );
+
+  document
+    .getElementById("backToEligibility")
+    ?.addEventListener(
+      "click",
+      () => {
+  
+        showWorkflowStage("eligibility");
+  
+      }
+    );
   
     
 
