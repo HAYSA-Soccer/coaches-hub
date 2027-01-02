@@ -295,24 +295,206 @@ function renderWorkflowSummary() {
 
 
 
-function advanceToSubmit() {
+/****************************************************
+ * ADVANCE TO FINAL STEP
+ *
+ * Saves Step 5 before displaying it.
+ ****************************************************/
 
-  currentStage =
-    "submit";
+async function advanceToSubmit() {
+
+  // Save Step 5 as the current workflow position.
+
+  const saved =
+    await saveWorkflowStage("submit");
+
+  if (!saved) {
+
+    alert(
+      "Unable to save your progress. " +
+      "Please try again."
+    );
+
+    return;
+
+  }
+
+  // Display Step 5.
+
+  showWorkflowStage("submit");
+
+}
+
+
+
+
+
+/****************************************************
+ * WORKFLOW NAVIGATION
+ *
+ * Controls which workflow section is visible.
+ ****************************************************/
+
+function showWorkflowStage(stage) {
+
+  const sections = {
+
+    eligibility: "sectionEligibility",
+    coach_contact: "sectionCoachContact",
+    agreement: "sectionAgreement",
+    form: "sectionForm",
+    submit: "sectionSubmit"
+
+  };
+
+  // Make sure this is a real workflow stage.
+
+  if (!sections[stage]) {
+
+    console.error(
+      "Invalid workflow stage:",
+      stage
+    );
+
+    return;
+
+  }
+
+  // Remember which stage we're viewing.
+
+  currentStage = stage;
+
+  // Hide all five sections.
+
+  Object.values(sections).forEach(sectionId => {
+
+    const section =
+      document.getElementById(sectionId);
+
+    if (section) {
+
+      section.style.display = "none";
+
+    }
+
+  });
+
+  // Show the section we want.
+
+  const activeSection =
+    document.getElementById(
+      sections[stage]
+    );
+
+  if (activeSection) {
+
+    activeSection.style.display = "block";
+
+  }
+
+  // Update the progress indicators.
 
   renderWorkflow();
 
-  document.getElementById(
-    "sectionForm"
-  ).style.display =
-    "none";
+  // Refresh the game preview.
 
-  document.getElementById(
-    "sectionSubmit"
-  ).style.display =
-    "block";
+  updatePreview();
 
 }
+
+
+
+
+/****************************************************
+ * SAVE WORKFLOW POSITION
+ *
+ * Records the current workflow step in Google Sheets.
+ ****************************************************/
+
+async function saveWorkflowStage(stage) {
+
+  const stageNames = {
+
+    eligibility: "Eligibility",
+    coach_contact: "Coach Contact",
+    agreement: "Agreement",
+    form: "Form",
+    submit: "Submit"
+
+  };
+
+  // Make sure the requested stage exists.
+
+  if (!stageNames[stage]) {
+
+    console.error(
+      "Invalid workflow stage:",
+      stage
+    );
+
+    return false;
+
+  }
+
+  try {
+
+    const url =
+      `${API_URL}?mode=save_draft` +
+      `&event_id=${encodeURIComponent(eventId)}` +
+      `&workflow_step=${encodeURIComponent(
+        stageNames[stage]
+      )}`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+
+      throw new Error(
+        `HTTP error: ${response.status}`
+      );
+
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+
+      console.error(
+        "Unable to save workflow stage:",
+        result
+      );
+
+      return false;
+
+    }
+
+    console.log(
+      "Workflow stage saved:",
+      stageNames[stage]
+    );
+
+    return true;
+
+  } catch (error) {
+
+    console.error(
+      "Workflow save error:",
+      error
+    );
+
+    return false;
+
+  }
+
+}
+
+
+
+
+
+
+
+
 
 
 
@@ -1148,50 +1330,39 @@ async function loadRequest() {
 
     // Restore workflow stage
 
-    if (
-      request.workflow_step ===
-      "Coach Contact"
-    ) {
-
-      currentStage =
-        "coach_contact";
-
-      document.getElementById(
-        "sectionEligibility"
-      ).style.display =
-        "none";
-
-      document.getElementById(
-        "sectionCoachContact"
-      ).style.display =
-        "block";
-
-    }
-
-    else if (
-      request.workflow_step ===
-      "Agreement"
-    ) {
-
-      currentStage =
-        "agreement";
-
-      document.getElementById(
-        "sectionEligibility"
-      ).style.display =
-        "none";
-
-      document.getElementById(
-        "sectionCoachContact"
-      ).style.display =
-        "none";
-
-      document.getElementById(
-        "sectionAgreement"
-      ).style.display =
-        "block";
-
-    }
+    const savedStage =
+      String(
+        request.workflow_step || ""
+      ).trim();
+    
+    const stageLookup = {
+    
+      "Eligibility": "eligibility",
+    
+      "Coach Contact": "coach_contact",
+    
+      "Agreement": "agreement",
+    
+      "Form": "form",
+    
+      "Submit": "submit"
+    
+    };
+    
+    // Convert the saved name into our internal stage name.
+    
+    const restoredStage =
+      stageLookup[savedStage] ||
+      "eligibility";
+    
+    // Display the correct workflow section.
+    
+    showWorkflowStage(restoredStage);
+    
+    console.log(
+      "Restored workflow stage:",
+      restoredStage
+    );
 
     renderGame();
     renderWorkflow();
@@ -1488,108 +1659,142 @@ function updateProposalFields() {
 
 }
 
+/****************************************************
+ * RETURN TO COACH CONTACT
+ ****************************************************/
+
 function backToCoachContact() {
 
-  currentStage =
-    "coach_contact";
-
-  renderWorkflow();
-
-  document.getElementById(
-    "sectionAgreement"
-  ).style.display =
-    "none";
-
-  document.getElementById(
-    "sectionCoachContact"
-  ).style.display =
-    "block";
+  showWorkflowStage("coach_contact");
 
 }
 
 
+
+
+/****************************************************
+ * SAVE PROPOSED GAME CHANGES
+ ****************************************************/
+
 async function saveAgreement() {
 
   const newDate =
-    document.getElementById(
-      "newDate"
-    )?.value || "";
+    document.getElementById("newDate")?.value || "";
 
   const newTime =
-    document.getElementById(
-      "newTime"
-    )?.value || "";
+    document.getElementById("newTime")?.value || "";
 
   const newField =
-    document.getElementById(
-      "newField"
-    )?.value || "";
+    document.getElementById("newField")?.value || "";
 
   const agreement =
-    document.getElementById(
-      "agreementReached"
-    )?.checked || false;
+    document.getElementById("agreementReached")
+      ?.checked || false;
 
-  const response =
-    await fetch(
+  try {
 
-      `${API_URL}?mode=save_draft`
+    const url =
+      `${API_URL}?mode=save_draft` +
+      `&event_id=${encodeURIComponent(eventId)}` +
+      `&new_date=${encodeURIComponent(newDate)}` +
+      `&new_time=${encodeURIComponent(newTime)}` +
+      `&new_field=${encodeURIComponent(newField)}` +
+      `&agreement_confirmed=${agreement}`;
 
-      + `&event_id=${encodeURIComponent(eventId)}`
+    const response = await fetch(url);
 
-      + `&new_date=${encodeURIComponent(newDate)}`
+    if (!response.ok) {
 
-      + `&new_time=${encodeURIComponent(newTime)}`
+      throw new Error(
+        `HTTP error: ${response.status}`
+      );
 
-      + `&new_field=${encodeURIComponent(newField)}`
+    }
 
-      + `&agreement_confirmed=${agreement}`
+    const result = await response.json();
 
-      + `&workflow_step=Agreement`
+    if (!result.success) {
 
+      console.error(
+        "Agreement save failed:",
+        result
+      );
+
+      return false;
+
+    }
+
+    console.log(
+      "Proposed changes saved."
     );
 
-  const result =
-    await response.json();
+    return true;
 
-  if (result.success) {
+  } catch (error) {
 
-    alert(
-      "Proposal saved."
+    console.error(
+      "Agreement save error:",
+      error
     );
+
+    return false;
 
   }
 
 }
 
 
+
+
+
+/****************************************************
+ * ADVANCE TO SSSL FORM
+ *
+ * Saves the proposal before moving to Step 4.
+ ****************************************************/
+
 async function advanceToForm() {
 
-  await saveAgreement();
+  // Save the proposed game changes first.
 
-  currentStage =
-    "form";
+  const agreementSaved =
+    await saveAgreement();
 
-  renderWorkflow();
+  if (!agreementSaved) {
 
-  document.getElementById(
-    "sectionAgreement"
-  ).style.display =
-    "none";
+    alert(
+      "Your proposed changes could not be saved. " +
+      "Please try again."
+    );
 
-  document.getElementById(
-    "sectionForm"
-  ).style.display =
-    "block";
+    return;
+
+  }
+
+  // Save Step 4 as the current workflow position.
+
+  const stageSaved =
+    await saveWorkflowStage("form");
+
+  if (!stageSaved) {
+
+    alert(
+      "Unable to save your workflow progress. " +
+      "Please try again."
+    );
+
+    return;
+
+  }
+
+  // Display Step 4.
+
+  showWorkflowStage("form");
 
 }
 
 
-// function generateSSSLForm() {
 
-//   alert("Button works!");
-
-// }
 
 function buildSSSLForm() {
 
