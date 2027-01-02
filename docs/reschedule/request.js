@@ -667,18 +667,39 @@ function renderGame() {
         <h3>Proposed Change</h3>
         
         <p>
-        <strong>Date:</strong>
-        No Change
+          <strong>Date:</strong>
+          ${
+            document.getElementById("changeDate")?.checked
+              ? (
+                  document.getElementById("newDate")?.value ||
+                  "Not Entered"
+                )
+              : "No Change"
+          }
         </p>
         
         <p>
-        <strong>Time:</strong>
-        No Change
+          <strong>Time:</strong>
+          ${
+            document.getElementById("changeTime")?.checked
+              ? (
+                  document.getElementById("newTime")?.value ||
+                  "Not Entered"
+                )
+              : "No Change"
+          }
         </p>
         
         <p>
-        <strong>Location:</strong>
-        No Change
+          <strong>Location:</strong>
+          ${
+            document.getElementById("changeField")?.checked
+              ? (
+                  document.getElementById("newField")?.value ||
+                  "Not Entered"
+                )
+              : "No Change"
+          }
         </p>
         
         <p>
