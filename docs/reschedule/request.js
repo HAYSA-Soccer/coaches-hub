@@ -1330,50 +1330,39 @@ async function loadRequest() {
 
     // Restore workflow stage
 
-    if (
-      request.workflow_step ===
-      "Coach Contact"
-    ) {
-
-      currentStage =
-        "coach_contact";
-
-      document.getElementById(
-        "sectionEligibility"
-      ).style.display =
-        "none";
-
-      document.getElementById(
-        "sectionCoachContact"
-      ).style.display =
-        "block";
-
-    }
-
-    else if (
-      request.workflow_step ===
-      "Agreement"
-    ) {
-
-      currentStage =
-        "agreement";
-
-      document.getElementById(
-        "sectionEligibility"
-      ).style.display =
-        "none";
-
-      document.getElementById(
-        "sectionCoachContact"
-      ).style.display =
-        "none";
-
-      document.getElementById(
-        "sectionAgreement"
-      ).style.display =
-        "block";
-
-    }
+    const savedStage =
+      String(
+        request.workflow_step || ""
+      ).trim();
+    
+    const stageLookup = {
+    
+      "Eligibility": "eligibility",
+    
+      "Coach Contact": "coach_contact",
+    
+      "Agreement": "agreement",
+    
+      "Form": "form",
+    
+      "Submit": "submit"
+    
+    };
+    
+    // Convert the saved name into our internal stage name.
+    
+    const restoredStage =
+      stageLookup[savedStage] ||
+      "eligibility";
+    
+    // Display the correct workflow section.
+    
+    showWorkflowStage(restoredStage);
+    
+    console.log(
+      "Restored workflow stage:",
+      restoredStage
+    );
 
     renderGame();
     renderWorkflow();
