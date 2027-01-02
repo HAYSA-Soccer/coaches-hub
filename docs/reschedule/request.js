@@ -1394,6 +1394,8 @@ if (newDate && request.new_date) {
 
 // Restore the proposed time.
 
+// Restore proposed game time in Eastern Time.
+
 if (newTime && request.new_time) {
 
   const rawTime =
@@ -1401,23 +1403,24 @@ if (newTime && request.new_time) {
 
   let formattedTime = "";
 
-  // Handle a simple time such as 17:00.
+  // Handle a normal HH:mm value.
 
-  if (/^\d{1,2}:\d{2}/.test(rawTime)) {
+  if (/^\d{1,2}:\d{2}$/.test(rawTime)) {
 
-    const match =
-      rawTime.match(/^(\d{1,2}):(\d{2})/);
+    const parts = rawTime.split(":");
 
     formattedTime =
-      match[1].padStart(2, "0") +
+      parts[0].padStart(2, "0") +
       ":" +
-      match[2];
+      parts[1];
 
   }
 
-  // Handle a serialized date/time value.
+  // Handle an ISO timestamp returned by Google Sheets.
 
-  else if (rawTime.includes("T")) {
+  else if (
+    /^\d{4}-\d{2}-\d{2}T/.test(rawTime)
+  ) {
 
     const date =
       new Date(rawTime);
@@ -1425,9 +1428,15 @@ if (newTime && request.new_time) {
     if (!isNaN(date.getTime())) {
 
       formattedTime =
-        String(date.getHours()).padStart(2, "0") +
-        ":" +
-        String(date.getMinutes()).padStart(2, "0");
+        new Intl.DateTimeFormat(
+          "en-US",
+          {
+            timeZone: "America/New_York",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+          }
+        ).format(date);
 
     }
 
@@ -1435,6 +1444,11 @@ if (newTime && request.new_time) {
 
   newTime.value =
     formattedTime;
+
+  console.log(
+    "Restored proposed time:",
+    formattedTime
+  );
 
 }
 
