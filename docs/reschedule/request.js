@@ -295,22 +295,33 @@ function renderWorkflowSummary() {
 
 
 
-function advanceToSubmit() {
+/****************************************************
+ * ADVANCE TO FINAL STEP
+ *
+ * Saves Step 5 before displaying it.
+ ****************************************************/
 
-  currentStage =
-    "submit";
+async function advanceToSubmit() {
 
-  renderWorkflow();
+  // Save Step 5 as the current workflow position.
 
-  document.getElementById(
-    "sectionForm"
-  ).style.display =
-    "none";
+  const saved =
+    await saveWorkflowStage("submit");
 
-  document.getElementById(
-    "sectionSubmit"
-  ).style.display =
-    "block";
+  if (!saved) {
+
+    alert(
+      "Unable to save your progress. " +
+      "Please try again."
+    );
+
+    return;
+
+  }
+
+  // Display Step 5.
+
+  showWorkflowStage("submit");
 
 }
 
