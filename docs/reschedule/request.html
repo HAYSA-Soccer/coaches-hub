@@ -483,51 +483,192 @@
 
 
   <!-- STEP 5: FINALIZE -->
-
+  
   <section
     id="sectionSubmit"
     class="game-card step-panel"
     style="display:none;">
-
+  
     <div class="step-heading">
-
       <span class="step-badge">05</span>
-
+  
       <div>
         <h2>Finalize Reschedule Request</h2>
         <p>
-          Generate and review the SSSL reschedule form.
+          Complete the coach information, certify the request,
+          and generate the official-style SSSL form.
         </p>
       </div>
-
     </div>
-
+  
+    <!-- COACH INFORMATION -->
+  
+    <div class="form-section">
+  
+      <h3>Coach Contact Information</h3>
+  
+      <p class="section-description">
+        Enter the contact information required on the SSSL form.
+        Telephone numbers are not saved to the database.
+      </p>
+  
+      <div class="form-grid">
+  
+        <div class="form-group">
+          <label for="initiatingCoachName">
+            Coach Initiating Reschedule
+          </label>
+  
+          <input
+            type="text"
+            id="initiatingCoachName"
+            autocomplete="name"
+            placeholder="Full name">
+        </div>
+  
+        <div class="form-group">
+          <label for="initiatingCoachPhone">
+            Initiating Coach Telephone
+          </label>
+  
+          <input
+            type="tel"
+            id="initiatingCoachPhone"
+            autocomplete="tel"
+            placeholder="(555) 555-5555">
+        </div>
+  
+        <div class="form-group">
+          <label for="finalOpposingCoachName">
+            Opposing Coach Name
+          </label>
+  
+          <input
+            type="text"
+            id="finalOpposingCoachName"
+            placeholder="Full name">
+        </div>
+  
+        <div class="form-group">
+          <label for="opposingCoachPhone">
+            Opposing Coach Telephone
+          </label>
+  
+          <input
+            type="tel"
+            id="opposingCoachPhone"
+            placeholder="(555) 555-5555">
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  
+    <!-- CERTIFICATION -->
+  
+    <div class="form-section agreement-section">
+  
+      <h3>Coach Certification</h3>
+  
+      <p class="certification-statement">
+        I certify that the Opposing Coach has agreed to the
+        above reschedule, subject to forfeit.
+      </p>
+  
+      <label class="agreement-option">
+  
+        <input
+          type="checkbox"
+          id="certificationConfirmed">
+  
+        <span>
+          I confirm that the statement above is accurate
+          and that the opposing coach has agreed to the
+          proposed game details.
+        </span>
+  
+      </label>
+  
+      <div class="form-group signature-group">
+  
+        <label for="typedSignature">
+          Type Your Full Name to Sign
+        </label>
+  
+        <input
+          type="text"
+          id="typedSignature"
+          autocomplete="off"
+          placeholder="Type your full name">
+  
+        <p class="field-help">
+          Your typed name will appear on the completed form.
+        </p>
+  
+      </div>
+  
+    </div>
+  
+  
+    <!-- ACTIONS -->
+  
     <div class="step-actions">
-
+  
       <button
         type="button"
         id="generateForm"
         class="btn btn-primary">
+  
         Generate SSSL Form
+  
       </button>
-
-    </div>
-
-    <div id="generatedForm" class="generated-form"></div>
-
-    <div class="step-actions">
-
+  
       <button
         type="button"
         id="saveBtn"
-        class="btn btn-success">
+        class="btn btn-secondary">
+  
         Save Draft
+  
       </button>
-
+  
     </div>
-
-    <div id="saveStatus" role="status" aria-live="polite"></div>
-
+  
+    <div
+      id="formValidationMessage"
+      class="form-validation-message"
+      role="alert"
+      aria-live="polite"></div>
+  
+    <div
+      id="saveStatus"
+      role="status"
+      aria-live="polite"></div>
+  
+  
+    <!-- GENERATED FORM -->
+  
+    <div
+      id="generatedForm"
+      class="generated-form"></div>
+  
+    <div
+      id="printFormActions"
+      class="step-actions"
+      style="display:none;">
+  
+      <button
+        type="button"
+        id="printSSSLForm"
+        class="btn btn-success">
+  
+        Print / Save as PDF
+  
+      </button>
+  
+    </div>
+  
   </section>
 
 </main>
