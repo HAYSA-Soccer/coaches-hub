@@ -316,6 +316,94 @@ function advanceToSubmit() {
 
 
 
+
+
+/****************************************************
+ * WORKFLOW NAVIGATION
+ *
+ * Controls which workflow section is visible.
+ ****************************************************/
+
+function showWorkflowStage(stage) {
+
+  const sections = {
+
+    eligibility: "sectionEligibility",
+    coach_contact: "sectionCoachContact",
+    agreement: "sectionAgreement",
+    form: "sectionForm",
+    submit: "sectionSubmit"
+
+  };
+
+  // Make sure this is a real workflow stage.
+
+  if (!sections[stage]) {
+
+    console.error(
+      "Invalid workflow stage:",
+      stage
+    );
+
+    return;
+
+  }
+
+  // Remember which stage we're viewing.
+
+  currentStage = stage;
+
+  // Hide all five sections.
+
+  Object.values(sections).forEach(sectionId => {
+
+    const section =
+      document.getElementById(sectionId);
+
+    if (section) {
+
+      section.style.display = "none";
+
+    }
+
+  });
+
+  // Show the section we want.
+
+  const activeSection =
+    document.getElementById(
+      sections[stage]
+    );
+
+  if (activeSection) {
+
+    activeSection.style.display = "block";
+
+  }
+
+  // Update the progress indicators.
+
+  renderWorkflow();
+
+  // Refresh the game preview.
+
+  updatePreview();
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function renderWorkflow() {
 
   document
