@@ -2415,7 +2415,7 @@ function generateSSSLForm() {
         </div>
 
         <div class="sssl-row">
-          Telephone:
+          Telephone or Email:
           <strong>${initiatingPhone}</strong>
         </div>
 
@@ -2426,7 +2426,7 @@ function generateSSSLForm() {
           </div>
 
           <div>
-            Telephone:
+            Telephone or Email:
             <strong>${opposingPhone}</strong>
           </div>
         </div>
