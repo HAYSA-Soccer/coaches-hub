@@ -1576,24 +1576,17 @@ function updateProposalFields() {
 
 }
 
+/****************************************************
+ * RETURN TO COACH CONTACT
+ ****************************************************/
+
 function backToCoachContact() {
 
-  currentStage =
-    "coach_contact";
-
-  renderWorkflow();
-
-  document.getElementById(
-    "sectionAgreement"
-  ).style.display =
-    "none";
-
-  document.getElementById(
-    "sectionCoachContact"
-  ).style.display =
-    "block";
+  showWorkflowStage("coach_contact");
 
 }
+
+
 
 
 async function saveAgreement() {
