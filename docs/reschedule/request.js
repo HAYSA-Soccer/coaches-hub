@@ -1676,7 +1676,22 @@ function backToCoachContact() {
  * SAVE PROPOSED GAME CHANGES
  ****************************************************/
 
+/****************************************************
+ * SAVE PROPOSED GAME CHANGES
+ *
+ * Saves proposed values and change selections.
+ ****************************************************/
+
 async function saveAgreement() {
+
+  const changeDate =
+    document.getElementById("changeDate")?.checked || false;
+
+  const changeTime =
+    document.getElementById("changeTime")?.checked || false;
+
+  const changeLocation =
+    document.getElementById("changeField")?.checked || false;
 
   const newDate =
     document.getElementById("newDate")?.value || "";
@@ -1688,25 +1703,70 @@ async function saveAgreement() {
     document.getElementById("newField")?.value || "";
 
   const agreement =
-    document.getElementById("agreementReached")
-      ?.checked || false;
+    document.getElementById("agreementReached")?.checked || false;
+
+  // At least one change must be selected.
+
+  if (!changeDate && !changeTime && !changeLocation) {
+
+    alert(
+      "Please select at least one game detail to change."
+    );
+
+    return false;
+
+  }
+
+  // Validate selected fields.
+
+  if (changeDate && !newDate) {
+
+    alert("Please enter the proposed game date.");
+    return false;
+
+  }
+
+  if (changeTime && !newTime) {
+
+    alert("Please enter the proposed game time.");
+    return false;
+
+  }
+
+  if (changeLocation && !newField.trim()) {
+
+    alert("Please enter the proposed game field.");
+    return false;
+
+  }
 
   try {
 
     const url =
       `${API_URL}?mode=save_draft` +
+
       `&event_id=${encodeURIComponent(eventId)}` +
+
       `&new_date=${encodeURIComponent(newDate)}` +
+
       `&new_time=${encodeURIComponent(newTime)}` +
+
       `&new_field=${encodeURIComponent(newField)}` +
-      `&agreement_confirmed=${agreement}`;
+
+      `&agreement_confirmed=${agreement}` +
+
+      `&change_date=${changeDate}` +
+
+      `&change_time=${changeTime}` +
+
+      `&change_location=${changeLocation}`;
 
     const response = await fetch(url);
 
     if (!response.ok) {
 
       throw new Error(
-        `HTTP error: ${response.status}`
+        `HTTP ${response.status}`
       );
 
     }
@@ -1715,34 +1775,29 @@ async function saveAgreement() {
 
     if (!result.success) {
 
-      console.error(
-        "Agreement save failed:",
-        result
-      );
+      console.error("Save failed:", result);
+
+      alert("Unable to save proposed changes.");
 
       return false;
 
     }
 
-    console.log(
-      "Proposed changes saved."
-    );
+    console.log("Proposed changes saved successfully.");
 
     return true;
 
   } catch (error) {
 
-    console.error(
-      "Agreement save error:",
-      error
-    );
+    console.error("Agreement save error:", error);
+
+    alert("Unable to save. Please try again.");
 
     return false;
 
   }
 
 }
-
 
 
 
