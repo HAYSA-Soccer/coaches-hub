@@ -701,8 +701,19 @@ function renderGame() {
           ${
             document.getElementById("changeTime")?.checked
               ? (
-                  document.getElementById("newTime")?.value ||
-                  "Not Entered"
+                  document.getElementById("newTime")?.value
+                    ? new Date(
+                        `2000-01-01T${
+                          document.getElementById("newTime").value
+                        }`
+                      ).toLocaleTimeString(
+                        "en-US",
+                        {
+                          hour: "numeric",
+                          minute: "2-digit"
+                        }
+                      )
+                    : "Not Entered"
                 )
               : "No Change"
           }
