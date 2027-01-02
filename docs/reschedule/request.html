@@ -1,504 +1,536 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>Reschedule Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HAYSA Reschedule Assistant</title>
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<div class="container">
+<main class="container">
 
-  <h1>Reschedule Assistant</h1>
+  <!-- PAGE HEADER -->
 
-  <section id="workflowHeader">
+  <header class="page-header">
 
-    <h2>Reschedule Workflow</h2>
+    <div class="page-eyebrow">
+      HAYSA Coaches Hub
+    </div>
 
-    <div id="workflowSteps">
+    <h1>Reschedule Assistant</h1>
 
-      <div class="workflow-step current"
-           id="stepEligibility">
+    <p class="page-description">
+      Follow the steps below to coordinate a game change,
+      track your progress, and prepare the official SSSL form.
+    </p>
 
-        <div class="workflow-title">
-          Eligibility
-        </div>
+  </header>
 
-        <div class="workflow-detail"
-             id="eligibilitySummary">
-          Pending
-        </div>
 
+  <!-- WORKFLOW PROGRESS -->
+
+  <section id="workflowHeader" class="workflow-card">
+
+    <div class="section-heading">
+
+      <div>
+        <h2>Reschedule Workflow</h2>
+        <p>Track your progress through the request.</p>
       </div>
 
-      <div class="workflow-arrow">→</div>
-
-      <div class="workflow-step"
-           id="stepCoachContact">
-
-        <div class="workflow-title">
-          Coach Contact
-        </div>
-
-        <div class="workflow-detail"
-             id="coachContactSummary">
-          Pending
-        </div>
-
-      </div>
-
-      <div class="workflow-arrow">→</div>
-
-      <div class="workflow-step"
-           id="stepAgreement">
-
-        <div class="workflow-title">
-          Agreement
-        </div>
-
-        <div class="workflow-detail"
-             id="agreementSummary">
-          Pending
-        </div>
-
-      </div>
-
-      <div class="workflow-arrow">→</div>
-
-      <div class="workflow-step"
-           id="stepForm">
-
-        <div class="workflow-title">
-          SSSL Form
-        </div>
-
-        <div class="workflow-detail"
-             id="formSummary">
-          Pending
-        </div>
-
-      </div>
-
-      <div class="workflow-arrow">→</div>
-
-      <div class="workflow-step"
-           id="stepSubmit">
-
-        <div class="workflow-title">
-          Submit
-        </div>
-
-        <div class="workflow-detail"
-             id="submitSummary">
-          Pending
-        </div>
-
+      <div id="workflowStatus" class="step-counter">
+        Step 1 of 5
       </div>
 
     </div>
 
-    <div id="workflowStatus">
-      Step 1 of 5
+    <div id="workflowSteps" class="workflow-steps">
+
+      <div class="workflow-step current" id="stepEligibility">
+        <div class="workflow-title">Eligibility</div>
+        <div class="workflow-detail" id="eligibilitySummary">
+          Pending
+        </div>
+      </div>
+
+      <div class="workflow-arrow">→</div>
+
+      <div class="workflow-step" id="stepCoachContact">
+        <div class="workflow-title">Coach Contact</div>
+        <div class="workflow-detail" id="coachContactSummary">
+          Pending
+        </div>
+      </div>
+
+      <div class="workflow-arrow">→</div>
+
+      <div class="workflow-step" id="stepAgreement">
+        <div class="workflow-title">Agreement</div>
+        <div class="workflow-detail" id="agreementSummary">
+          Pending
+        </div>
+      </div>
+
+      <div class="workflow-arrow">→</div>
+
+      <div class="workflow-step" id="stepForm">
+        <div class="workflow-title">SSSL Form</div>
+        <div class="workflow-detail" id="formSummary">
+          Pending
+        </div>
+      </div>
+
+      <div class="workflow-arrow">→</div>
+
+      <div class="workflow-step" id="stepSubmit">
+        <div class="workflow-title">Finalize</div>
+        <div class="workflow-detail" id="submitSummary">
+          Pending
+        </div>
+      </div>
+
     </div>
 
-    <div id="workflowMessage">
-      Complete the current step and click Continue to move forward.
+    <div id="workflowMessage" class="workflow-message">
+      Complete the current step to continue.
     </div>
 
   </section>
 
-  <div id="gameInfo"
-       class="game-card">
 
-    Loading...
+  <!-- GAME INFORMATION -->
 
-  </div>
+  <section id="gameInfo" class="game-card game-overview">
+    Loading game information...
+  </section>
 
-  <!-- STEP 1 -->
 
-  <div id="sectionEligibility"
-       class="game-card">
+  <!-- STEP 1: ELIGIBILITY -->
 
-    <h2>Step 1 - Eligibility</h2>
+  <section id="sectionEligibility" class="game-card step-panel">
+
+    <div class="step-heading">
+
+      <span class="step-badge">01</span>
+
+      <div>
+        <h2>Eligibility</h2>
+        <p>Tell us why this game needs to be rescheduled.</p>
+      </div>
+
+    </div>
 
     <div id="guidance"></div>
 
-    <br>
+    <div class="form-group">
 
-    <label>
-      Reason For Reschedule
-    </label>
-
-    <br><br>
-
-    <select id="reason">
-
-      <option value="">
-        Select A Reason
-      </option>
-
-      <option>
-        Weather
-      </option>
-
-      <option>
-        Field Issue
-      </option>
-
-      <option>
-        Coach Availability
-      </option>
-
-      <option>
-        Mutual Agreement
-      </option>
-
-      <option>
-        Other
-      </option>
-
-    </select>
-
-    <br><br>
-
-    <div id="eligibilityResult">
-
-      Select a reason to continue.
-
-    </div>
-
-    <br><br>
-
-    <button
-      id="continueEligibility"
-      class="btn btn-primary">
-
-      Continue To Coach Contact
-
-    </button>
-
-  </div>
-
-  <!-- STEP 2 -->
-
-  <div id="sectionCoachContact"
-       class="game-card"
-       style="display:none;">
-
-    <h2>
-      Step 2 - Opposing Coach Coordination
-    </h2>
-
-    <p>
-
-      Establish communication with the
-      opposing coach and begin identifying
-      alternate scheduling options.
-
-    </p>
-
-    <label>
-      Opposing Coach Name
-    </label>
-
-    <br>
-
-    <input
-      type="text"
-      id="opposingCoachName">
-
-    <br><br>
-
-    <label>
-      Initial Outreach Date
-    </label>
-
-    <br>
-
-    <input
-      type="date"
-      id="initialOutreachDate">
-
-    <br><br>
-
-    <label>
-      Current Status
-    </label>
-
-    <br>
-
-    <select
-      id="coachContactStatus">
-
-      <option value="">
-        Select Status
-      </option>
-
-      <option>
-        Awaiting Response
-      </option>
-
-      <option>
-        Response Received
-      </option>
-
-      <option>
-        Discussions Ongoing
-      </option>
-
-      <option>
-        Agreement Reached
-      </option>
-
-    </select>
-
-    <div
-      id="responseDateContainer"
-      style="display:none;">
-
-      <br><br>
-
-      <label>
-        Response Received Date
+      <label for="reason">
+        Reason for Reschedule
       </label>
 
-      <br>
+      <select id="reason">
+        <option value="">Select a reason</option>
+        <option>Weather</option>
+        <option>Field Issue</option>
+        <option>Coach Availability</option>
+        <option>Mutual Agreement</option>
+        <option>Other</option>
+      </select>
 
-      <input
-        type="date"
-        id="responseReceivedDate">
+      <div id="eligibilityResult" class="field-help">
+        Select a reason to continue.
+      </div>
 
     </div>
 
-    <br><br>
+    <div class="step-actions">
 
-    <label>
-      Coordination Notes
-    </label>
+      <button
+        type="button"
+        id="continueEligibility"
+        class="btn btn-primary">
 
-    <br>
+        Continue to Coach Contact
 
-    <textarea
-      id="coachNotes"
-      rows="4"
-      style="width:100%;"></textarea>
+      </button>
 
-    <br><br>
+    </div>
 
-    <button
-      id="backToEligibility"
-      class="btn">
-
-      Back
-
-    </button>
-
-    <button
-      id="saveCoachContact"
-      class="btn">
-
-      Save Progress
-
-    </button>
-
-    <button
-      id="continueCoachContact"
-      class="btn btn-primary">
-
-      Continue To Agreement
-
-    </button>
-
-  </div>
-
-  <!-- STEP 3 -->
-
-  <div id="sectionAgreement"
-       class="game-card"
-       style="display:none;">
-
-    <h2>Step 3 - Proposed Change</h2>
-
-    <p>
-
-      Select what is changing and enter the
-      proposed game details. Unchanged values
-      will remain the same as the current game.
-
-    </p>
+  </section>
 
 
-    <label>
-    What Is Changing?
-    </label>
-    
-    <br><br>
-    
-    <label>
-      <input
-        type="checkbox"
-        id="changeDate">
-    
-      Date
-    </label>
-    
-    <br>
-    
-    <label>
-      <input
-        type="checkbox"
-        id="changeTime">
-    
-      Time
-    </label>
-    
-    <br>
-    
-    <label>
-      <input
-        type="checkbox"
-        id="changeField">
-    
-      Field
-    </label>
-    
-        
-    <label>
-      Proposed Date
-    </label>
+  <!-- STEP 2: COACH CONTACT -->
 
-    <br>
+  <section
+    id="sectionCoachContact"
+    class="game-card step-panel"
+    style="display:none;">
 
-    <input
-      type="date"
-      id="newDate">
+    <div class="step-heading">
 
-    <br><br>
+      <span class="step-badge">02</span>
 
-    <label>
-      Proposed Time
-    </label>
+      <div>
+        <h2>Opposing Coach Coordination</h2>
+        <p>
+          Record communication with the opposing coach.
+          Save your progress while waiting for a response.
+        </p>
+      </div>
 
-    <br>
+    </div>
 
-    <input
-      type="time"
-      id="newTime">
+    <div class="form-grid">
 
-    <br><br>
+      <div class="form-group">
 
-    <label>
-      Proposed Field
-    </label>
+        <label for="opposingCoachName">
+          Opposing Coach Name
+        </label>
 
-    <br>
+        <input
+          type="text"
+          id="opposingCoachName"
+          placeholder="Enter coach name">
 
-    <input
-      type="text"
-      id="newField">
+      </div>
 
-    <br><br>
+      <div class="form-group">
 
-    <label>
+        <label for="initialOutreachDate">
+          Initial Outreach Date
+        </label>
 
-      <input
-        type="checkbox"
-        id="agreementReached">
+        <input
+          type="date"
+          id="initialOutreachDate">
 
-      Opposing Coach Agrees To These Details
+      </div>
 
-    </label>
+      <div class="form-group">
 
-    <br><br>
+        <label for="coachContactStatus">
+          Contact Status
+        </label>
 
-    <button
-      id="backToCoachContact"
-      class="btn">
-    
-      Back
-    
-    </button>
-    
-    <button
-      id="saveAgreement"
-      class="btn">
-    
-      Save Progress
-    
-    </button>
-    
-    <button
-      id="continueAgreement"
-      class="btn btn-primary">
-    
-      Continue To SSSL Form
-    
-    </button>
-        
+        <select id="coachContactStatus">
+          <option value="">Select status</option>
+          <option>Awaiting Response</option>
+          <option>Response Received</option>
+          <option>Discussions Ongoing</option>
+          <option>Agreement Reached</option>
+        </select>
 
-  </div>
+      </div>
 
-  <!-- STEP 4 -->
+      <div
+        id="responseDateContainer"
+        class="form-group"
+        style="display:none;">
 
-  <div id="sectionForm"
-       class="game-card"
-       style="display:none;">
+        <label for="responseReceivedDate">
+          Response Received Date
+        </label>
 
-    <h2>
-      Step 4 - SSSL Form Preview
-    </h2>
+        <input
+          type="date"
+          id="responseReceivedDate">
 
-    <div id="preview"></div>
+      </div>
 
-    <br>
+    </div>
 
-    <button
-      id="continueForm"
-      class="btn btn-primary">
+    <div class="form-group">
 
-      Continue To Submission
+      <label for="coachNotes">
+        Coordination Notes
+      </label>
 
-    </button>
+      <textarea
+        id="coachNotes"
+        rows="5"
+        placeholder="Record scheduling discussions, proposed options, or follow-up details."></textarea>
 
-  </div>
+    </div>
 
-  <!-- STEP 5 -->
+    <div class="step-actions">
 
-  <div id="sectionSubmit"
-       class="game-card"
-       style="display:none;">
+      <button
+        type="button"
+        id="backToEligibility"
+        class="btn btn-secondary">
+        Back
+      </button>
 
-    <h2>
-  Step 5 - Submit
-    </h2>
-    
-    <button
-      id="generateForm"
-      class="btn btn-primary">
-    
-      Generate SSSL Form
-    
-    </button>
-    
-    <br><br>
-    
-    <div id="generatedForm"></div>
-    
-    <br><br>
-    
-    <button
-      id="saveBtn"
-      class="btn btn-success">
-    
-      Save Draft
-    
-    </button>
-    
-    <div id="saveStatus"></div>
+      <button
+        type="button"
+        id="saveCoachContact"
+        class="btn btn-secondary">
+        Save Progress
+      </button>
 
-  </div>
+      <button
+        type="button"
+        id="continueCoachContact"
+        class="btn btn-primary">
+        Continue to Agreement
+      </button>
 
-</div>
+    </div>
+
+  </section>
+
+
+  <!-- STEP 3: PROPOSED CHANGE -->
+
+  <section
+    id="sectionAgreement"
+    class="game-card step-panel"
+    style="display:none;">
+
+    <div class="step-heading">
+
+      <span class="step-badge">03</span>
+
+      <div>
+        <h2>Proposed Game Change</h2>
+        <p>
+          Select what needs to change. Unchanged game details
+          will remain the same.
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- CHANGE SELECTION -->
+
+    <div class="form-section">
+
+      <h3>What Is Changing?</h3>
+
+      <p class="section-description">
+        Select one or more options.
+      </p>
+
+      <div class="change-options">
+
+        <label class="change-option">
+          <input type="checkbox" id="changeDate">
+          <span>Date</span>
+        </label>
+
+        <label class="change-option">
+          <input type="checkbox" id="changeTime">
+          <span>Time</span>
+        </label>
+
+        <label class="change-option">
+          <input type="checkbox" id="changeField">
+          <span>Field / Location</span>
+        </label>
+
+      </div>
+
+    </div>
+
+
+    <!-- PROPOSED DETAILS -->
+
+    <div class="form-section">
+
+      <h3>Proposed Game Details</h3>
+
+      <p class="section-description">
+        Only the details selected above can be edited.
+      </p>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label for="newDate">
+            Proposed Date
+          </label>
+
+          <input type="date" id="newDate">
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="newTime">
+            Proposed Time
+          </label>
+
+          <input type="time" id="newTime">
+
+        </div>
+
+        <div class="form-group form-group-full">
+
+          <label for="newField">
+            Proposed Field
+          </label>
+
+          <input
+            type="text"
+            id="newField"
+            placeholder="Enter proposed field">
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- AGREEMENT -->
+
+    <div class="form-section agreement-section">
+
+      <h3>Opposing Coach Agreement</h3>
+
+      <p class="section-description">
+        Confirm agreement only after the opposing coach
+        has accepted the proposed game details.
+      </p>
+
+      <label class="agreement-option">
+
+        <input
+          type="checkbox"
+          id="agreementReached">
+
+        <span>
+          The opposing coach has agreed to the proposed
+          date, time, and location.
+        </span>
+
+      </label>
+
+    </div>
+
+
+    <div class="step-actions">
+
+      <button
+        type="button"
+        id="backToCoachContact"
+        class="btn btn-secondary">
+        Back
+      </button>
+
+      <button
+        type="button"
+        id="saveAgreement"
+        class="btn btn-secondary">
+        Save Progress
+      </button>
+
+      <button
+        type="button"
+        id="continueAgreement"
+        class="btn btn-primary">
+        Continue to SSSL Form
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- STEP 4: FORM PREVIEW -->
+
+  <section
+    id="sectionForm"
+    class="game-card step-panel"
+    style="display:none;">
+
+    <div class="step-heading">
+
+      <span class="step-badge">04</span>
+
+      <div>
+        <h2>SSSL Form Review</h2>
+        <p>
+          Review the original game and proposed changes
+          before generating the league form.
+        </p>
+      </div>
+
+    </div>
+
+    <div id="preview" class="form-preview"></div>
+
+    <div class="step-actions">
+
+      <button
+        type="button"
+        id="continueForm"
+        class="btn btn-primary">
+        Continue to Finalize
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- STEP 5: FINALIZE -->
+
+  <section
+    id="sectionSubmit"
+    class="game-card step-panel"
+    style="display:none;">
+
+    <div class="step-heading">
+
+      <span class="step-badge">05</span>
+
+      <div>
+        <h2>Finalize Reschedule Request</h2>
+        <p>
+          Generate and review the SSSL reschedule form.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="step-actions">
+
+      <button
+        type="button"
+        id="generateForm"
+        class="btn btn-primary">
+        Generate SSSL Form
+      </button>
+
+    </div>
+
+    <div id="generatedForm" class="generated-form"></div>
+
+    <div class="step-actions">
+
+      <button
+        type="button"
+        id="saveBtn"
+        class="btn btn-success">
+        Save Draft
+      </button>
+
+    </div>
+
+    <div id="saveStatus" role="status" aria-live="polite"></div>
+
+  </section>
+
+</main>
 
 <script src="request.js"></script>
 
