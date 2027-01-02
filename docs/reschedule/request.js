@@ -102,6 +102,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       generateSSSLForm
     );
 
+
+  document
+    .getElementById("printSSSLForm")
+    ?.addEventListener(
+      "click",
+      () => {
+  
+        window.print();
+  
+      }
+    );
+
     
     
   document
@@ -2142,168 +2154,330 @@ function buildSSSLForm() {
 }
 
 
+/****************************************************
+ * GENERATE OFFICIAL-STYLE SSSL FORM
+ ****************************************************/
+
 function generateSSSLForm() {
 
+  const getValue = id =>
+    document.getElementById(id)?.value.trim() || "";
+
+  const initiatingCoach =
+    getValue("initiatingCoachName");
+
+  const initiatingPhone =
+    getValue("initiatingCoachPhone");
+
+  const opposingCoach =
+    getValue("finalOpposingCoachName") ||
+    getValue("opposingCoachName");
+
+  const opposingPhone =
+    getValue("opposingCoachPhone");
+
+  const typedSignature =
+    getValue("typedSignature");
+
+  const certification =
+    document.getElementById(
+      "certificationConfirmed"
+    )?.checked || false;
+
+  const agreement =
+    document.getElementById(
+      "agreementReached"
+    )?.checked || false;
+
+  const validation =
+    document.getElementById(
+      "formValidationMessage"
+    );
+
+  const missing = [];
+
+  if (!initiatingCoach)
+    missing.push("Initiating coach name");
+
+  if (!initiatingPhone)
+    missing.push("Initiating coach telephone");
+
+  if (!opposingCoach)
+    missing.push("Opposing coach name");
+
+  if (!opposingPhone)
+    missing.push("Opposing coach telephone");
+
+  if (!agreement)
+    missing.push("Opposing coach agreement");
+
+  if (!certification)
+    missing.push("Coach certification");
+
+  if (!typedSignature)
+    missing.push("Typed signature");
+
+  if (missing.length) {
+
+    validation.innerHTML = `
+      <strong>Please complete:</strong>
+      <ul>
+        ${missing.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+    `;
+
+    return;
+
+  }
+
+  validation.innerHTML = "";
+
+  if (!currentGame) {
+    validation.textContent =
+      "Game information is unavailable.";
+    return;
+  }
+
+  const isHome =
+    currentGame.hola_is_home === true ||
+    String(currentGame.hola_is_home).toUpperCase() === "TRUE";
+
   const homeTeam =
-    currentGame.hola_is_home
+    isHome
       ? currentGame.haysa_team
       : currentGame.opponent_town;
 
   const awayTeam =
-    currentGame.hola_is_home
+    isHome
       ? currentGame.opponent_town
       : currentGame.haysa_team;
 
-  const formData =
-    buildSSSLForm();
+  const changeDate =
+    document.getElementById("changeDate")?.checked;
 
-  document.getElementById(
+  const changeTime =
+    document.getElementById("changeTime")?.checked;
+
+  const changeField =
+    document.getElementById("changeField")?.checked;
+
+  const newDate =
+    document.getElementById("newDate")?.value;
+
+  const newTime =
+    document.getElementById("newTime")?.value;
+
+  const newField =
+    document.getElementById("newField")?.value;
+
+  const originalDate =
+    formatGameDate(currentGame.date);
+
+  const originalTime =
+    new Date(currentGame.start_time)
+      .toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit"
+      });
+
+  function formatTime(value) {
+
+    if (!value) return "";
+
+    const [hours, minutes] =
+      value.split(":").map(Number);
+
+    const hour12 =
+      hours % 12 || 12;
+
+    const suffix =
+      hours >= 12 ? "PM" : "AM";
+
+    return `${hour12}:${String(minutes).padStart(2, "0")} ${suffix}`;
+
+  }
+
+  const finalDate =
+    changeDate
+      ? formatGameDate(newDate)
+      : originalDate;
+
+  const finalTime =
+    changeTime
+      ? formatTime(newTime)
+      : originalTime;
+
+  const finalField =
+    changeField
+      ? newField
+      : currentGame.friendly_field_name;
+
+  const highlight = changed =>
+    changed ? "sssl-changed" : "";
+
+  const certificationDate =
+    formatGameDate(new Date());
+
+  const form = document.getElementById(
     "generatedForm"
-  ).innerHTML = `
+  );
 
-    <div class="sssl-form">
+  form.innerHTML = `
 
-      <h3>
-        SSSL RESCHEDULE OF GAME FORM
-      </h3>
+    <article class="sssl-official-form">
 
-      <hr>
+      <h2>SSSL Reschedule of Game Form</h2>
 
-      <p>
-        <strong>
-          Age / Gender / Division:
-        </strong>
-        ${formData.division}
-      </p>
+      <div class="sssl-instructions">
 
-      <p>
-        <strong>
-          Home Team:
-        </strong>
-        ${homeTeam}
-      </p>
+        <p>
+          A. It shall be the responsibility of the coach
+          initiating the reschedule to fill out the form
+          and pay the fees, if any.
+        </p>
 
-      <p>
-        <strong>
-          Away Team:
-        </strong>
-        ${awayTeam}
-      </p>
+        <p>
+          B. Form fees from section 5.2 are based on
+          postmark date.
+        </p>
 
-      <p>
-        <strong>
-          Current Game Date:
-        </strong>
-        ${new Date(
-            currentGame.date
-          ).toLocaleDateString()}
-      </p>
+        <p>
+          C. This form must be received at least 10 days
+          prior to the “Current and New Game Dates”
+        </p>
 
-      <p>
-        <strong>
-          Current Game Time:
-        </strong>
-        ${new Date(
-            currentGame.start_time
-          ).toLocaleTimeString(
-            [],
-            {
-              hour: "numeric",
-              minute: "2-digit"
-            }
-          )}
-      </p>
+        <p>
+          <em>
+            D. If this form is not completed in its entirety,
+            (no TBDs or TBDs allowed) it will be rejected.
+          </em>
+        </p>
 
-      <p>
-        <strong>
-          Current Game Location:
-        </strong>
-        ${currentGame.friendly_field_name}
-      </p>
+        <p class="sssl-warning">
+          Do not USE this form for Make-up Games.
+          (Games postponed due to unsafe natural conditions)
+        </p>
 
-      <p>
-        <strong>
-          Game Number:
-        </strong>
-        ${eventId}
-      </p>
+      </div>
 
-      <hr>
+      <div class="sssl-paper-fields">
 
-      <p>
-        <strong>
-          New Game Date:
-        </strong>
-        ${formData.proposedDate}
-      </p>
+        <div class="sssl-row">
+          <span>Age, Gender, and Division:</span>
+          <strong>${currentGame.division}</strong>
+        </div>
 
-      <p>
-        <strong>
-          New Game Time:
-        </strong>
-        ${formData.proposedTime}
-      </p>
+        <div class="sssl-row two-column">
+          <div>Home Team: <strong>${homeTeam}</strong></div>
+          <div>Away Team: <strong>${awayTeam}</strong></div>
+        </div>
 
-      <p>
-        <strong>
+        <div class="sssl-row two-column">
+          <div>Current Game Date: <strong>${originalDate}</strong></div>
+          <div>Current Game Time: <strong>${originalTime}</strong></div>
+        </div>
+
+        <div class="sssl-row two-column">
+          <div>
+            Current Game Location:
+            <strong>${currentGame.friendly_field_name}</strong>
+          </div>
+
+          <div>
+            Game Number:
+            <strong>${eventId}</strong>
+          </div>
+        </div>
+
+        <div class="sssl-row two-column">
+          <div>
+            New Game Date:
+            <strong class="${highlight(changeDate)}">
+              ${finalDate}
+            </strong>
+          </div>
+
+          <div>
+            New Game Time:
+            <strong class="${highlight(changeTime)}">
+              ${finalTime}
+            </strong>
+          </div>
+        </div>
+
+        <div class="sssl-row">
           New Game Location:
-        </strong>
-        ${formData.proposedField}
-      </p>
+          <strong class="${highlight(changeField)}">
+            ${finalField}
+          </strong>
+        </div>
 
-      <hr>
+        <div class="sssl-row">
+          Name of Coach Initiating the Reschedule:
+          <strong>${initiatingCoach}</strong>
+        </div>
 
-      <p>
-        <strong>
-          Name of Opposing Coach:
-        </strong>
-        ${document.getElementById(
-          "opposingCoachName"
-        )?.value || ""}
-      </p>
+        <div class="sssl-row">
+          Telephone:
+          <strong>${initiatingPhone}</strong>
+        </div>
 
-      <p>
-        <strong>
-          Coach Status:
-        </strong>
-        ${formData.coachStatus}
-      </p>
+        <div class="sssl-row two-column">
+          <div>
+            Name of Opposing Coach:
+            <strong>${opposingCoach}</strong>
+          </div>
 
-      <p>
-        <strong>
-          Opposing Coach Agreement:
-        </strong>
-        ${
-          document.getElementById(
-            "agreementReached"
-          )?.checked
-            ? "YES"
-            : "NO"
-        }
-      </p>
+          <div>
+            Telephone:
+            <strong>${opposingPhone}</strong>
+          </div>
+        </div>
 
-      <br><br>
+        <p class="sssl-certification">
+          I certify that the Opposing Coach has agreed
+          to the above reschedule, subject to forfeit.
+        </p>
 
-      <p>
+        <div class="sssl-row">
+          Signed:
+          <strong>${typedSignature}</strong>
+        </div>
 
-        I certify that the opposing
-        coach has agreed to the above
-        reschedule subject to league
-        approval.
+        <div class="sssl-row">
+          Date:
+          <strong>${certificationDate}</strong>
+        </div>
 
-      </p>
+      </div>
 
-      <br>
+      <div class="sssl-footer">
 
-      <p>
+        <p>
+          Mail completed form and fee to:
+        </p>
 
-        Signature:
-        __________________________
+        <p>
+          South Shore Soccer League<br>
+          P.O. BOX 486<br>
+          West Bridgewater, MA 02379
+        </p>
 
-      </p>
+        <p>
+          Email:
+          game.scheduler@southshoresoccer.com
+          &
+          referee.assignor@southshoresoccer.com
+        </p>
 
-    </div>
+      </div>
+
+    </article>
 
   `;
+
+  document.getElementById(
+    "printFormActions"
+  ).style.display = "flex";
 
 }
