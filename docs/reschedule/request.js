@@ -394,6 +394,89 @@ function showWorkflowStage(stage) {
 
 
 
+/****************************************************
+ * SAVE WORKFLOW POSITION
+ *
+ * Records the current workflow step in Google Sheets.
+ ****************************************************/
+
+async function saveWorkflowStage(stage) {
+
+  const stageNames = {
+
+    eligibility: "Eligibility",
+    coach_contact: "Coach Contact",
+    agreement: "Agreement",
+    form: "Form",
+    submit: "Submit"
+
+  };
+
+  // Make sure the requested stage exists.
+
+  if (!stageNames[stage]) {
+
+    console.error(
+      "Invalid workflow stage:",
+      stage
+    );
+
+    return false;
+
+  }
+
+  try {
+
+    const url =
+      `${API_URL}?mode=save_draft` +
+      `&event_id=${encodeURIComponent(eventId)}` +
+      `&workflow_step=${encodeURIComponent(
+        stageNames[stage]
+      )}`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+
+      throw new Error(
+        `HTTP error: ${response.status}`
+      );
+
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+
+      console.error(
+        "Unable to save workflow stage:",
+        result
+      );
+
+      return false;
+
+    }
+
+    console.log(
+      "Workflow stage saved:",
+      stageNames[stage]
+    );
+
+    return true;
+
+  } catch (error) {
+
+    console.error(
+      "Workflow save error:",
+      error
+    );
+
+    return false;
+
+  }
+
+}
+
 
 
 
