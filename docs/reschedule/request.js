@@ -618,6 +618,52 @@ async function loadGame() {
 
 }
 
+
+/****************************************************
+ * FORMAT DATES CONSISTENTLY
+ * MM/DD/YYYY
+ ****************************************************/
+
+function formatGameDate(value) {
+
+  if (!value) return "";
+
+  const text = String(value);
+
+  // Handle yyyy-mm-dd values without timezone shifts.
+
+  const match =
+    text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+  if (match) {
+
+    return `${match[2]}/${match[3]}/${match[1]}`;
+
+  }
+
+  // Handle date objects and other date strings.
+
+  const date = new Date(value);
+
+  if (isNaN(date.getTime())) {
+
+    return text;
+
+  }
+
+  return new Intl.DateTimeFormat(
+    "en-US",
+    {
+      timeZone: "America/New_York",
+      month: "2-digit",
+      day: "2-digit",
+      year: "numeric"
+    }
+  ).format(date);
+
+}
+
+
 function renderGame() {
 
   if (!currentGame) return;
@@ -628,11 +674,8 @@ function renderGame() {
 
 
   const currentDate =
-    currentGame.date
-      ? new Date(
-          currentGame.date
-        ).toLocaleDateString()
-      : "";
+    formatGameDate(currentGame.date);
+
   
   const currentTime =
     currentGame.start_time
