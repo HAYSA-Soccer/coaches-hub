@@ -1672,59 +1672,79 @@ function backToCoachContact() {
 
 
 
+/****************************************************
+ * SAVE PROPOSED GAME CHANGES
+ ****************************************************/
+
 async function saveAgreement() {
 
   const newDate =
-    document.getElementById(
-      "newDate"
-    )?.value || "";
+    document.getElementById("newDate")?.value || "";
 
   const newTime =
-    document.getElementById(
-      "newTime"
-    )?.value || "";
+    document.getElementById("newTime")?.value || "";
 
   const newField =
-    document.getElementById(
-      "newField"
-    )?.value || "";
+    document.getElementById("newField")?.value || "";
 
   const agreement =
-    document.getElementById(
-      "agreementReached"
-    )?.checked || false;
+    document.getElementById("agreementReached")
+      ?.checked || false;
 
-  const response =
-    await fetch(
+  try {
 
-      `${API_URL}?mode=save_draft`
+    const url =
+      `${API_URL}?mode=save_draft` +
+      `&event_id=${encodeURIComponent(eventId)}` +
+      `&new_date=${encodeURIComponent(newDate)}` +
+      `&new_time=${encodeURIComponent(newTime)}` +
+      `&new_field=${encodeURIComponent(newField)}` +
+      `&agreement_confirmed=${agreement}`;
 
-      + `&event_id=${encodeURIComponent(eventId)}`
+    const response = await fetch(url);
 
-      + `&new_date=${encodeURIComponent(newDate)}`
+    if (!response.ok) {
 
-      + `&new_time=${encodeURIComponent(newTime)}`
+      throw new Error(
+        `HTTP error: ${response.status}`
+      );
 
-      + `&new_field=${encodeURIComponent(newField)}`
+    }
 
-      + `&agreement_confirmed=${agreement}`
+    const result = await response.json();
 
-      + `&workflow_step=Agreement`
+    if (!result.success) {
 
+      console.error(
+        "Agreement save failed:",
+        result
+      );
+
+      return false;
+
+    }
+
+    console.log(
+      "Proposed changes saved."
     );
 
-  const result =
-    await response.json();
+    return true;
 
-  if (result.success) {
+  } catch (error) {
 
-    alert(
-      "Proposal saved."
+    console.error(
+      "Agreement save error:",
+      error
     );
+
+    return false;
 
   }
 
 }
+
+
+
 
 
 /****************************************************
