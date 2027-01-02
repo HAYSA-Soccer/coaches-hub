@@ -51,21 +51,39 @@ document.addEventListener("DOMContentLoaded", async () => {
     .getElementById("changeDate")
     ?.addEventListener(
       "change",
-      updateProposalFields
+      () => {
+  
+        updateProposalFields();
+        updatePreview();
+        renderGame();
+  
+      }
     );
   
   document
     .getElementById("changeTime")
     ?.addEventListener(
       "change",
-      updateProposalFields
+      () => {
+  
+        updateProposalFields();
+        updatePreview();
+        renderGame();
+  
+      }
     );
   
   document
     .getElementById("changeField")
     ?.addEventListener(
       "change",
-      updateProposalFields
+      () => {
+  
+        updateProposalFields();
+        updatePreview();
+        renderGame();
+  
+      }
     );
 
   document
